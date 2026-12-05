@@ -92,7 +92,7 @@ layout: default
         {%- for item in g.items -%}
         {%- if forloop.index == live1 -%}<template class="ggrid-rest">{%- endif -%}
         {%- capture search_terms -%}{{ item.title }} {{ item.location }} {{ item.album }} {{ item.alt }}{% if item.featured %} featured{% endif %}{%- endcapture -%}
-        {%- comment -%} Photography is one ~800px file (no thumb); Art keeps a small thumb.
+        {%- comment -%} The grid loads the small thumb (photography and art); the lightbox opens item.image.
           image_dims stamps width/height (no extra files) so there's no layout shift. {%- endcomment -%}
         {%- assign thumb_src = item.thumb | default: item.image -%}
         <figure

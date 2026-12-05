@@ -24,15 +24,15 @@ highlights:
   control, and 300W power regulation.
 - Designed an 8-harmonic discrete Fourier transform autofocus loop with least mean
   squares feedforward at 70 kHz, plus R-axis gearing control, all in Rust.
-- Brought up a 16-channel heater board with PID control. pulse sequencing. and resistive
+- Brought up a 16-channel heater board with PID control, pulse sequencing, and resistive
   load calibration across 10 tools.
 - Implemented a 10-sensor Pirani gauge calibration system in Rust with an ActixWeb
-  and, PostgreSQL backend. driving turbopump, butterfly valve, and mass flow controller
+  and PostgreSQL backend, driving turbopump, butterfly valve, and mass flow controller
   dosing.
 - Authored capacitive distance gauge firmware with 5 kHz sub-micron data capture and
   2-channel drift compensation.
-- Designed an STM32H7 dual-bank bootloader with RAM execution, crash-safe self-update
-- and transport over FDCAN and USB.
+- Designed an STM32H7 dual-bank bootloader with RAM execution, crash-safe self-update,
+  and transport over FDCAN and USB.
 - Built 5+ reusable Rust libraries including an oscilloscope with edge triggering,
   a Pirani debug panel, a settling detector, and a CSV logger.
 gallery:

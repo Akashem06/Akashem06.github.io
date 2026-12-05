@@ -27,7 +27,7 @@ layout: default
     below gets the same zoom/pan/download viewer as the photo galleries.
   {%- endcomment -%}
   {% if page.video %}
-  <section class="section project-video" data-reveal>
+  <section class="section project-video">
     <video controls playsinline preload="metadata"
       {% if page.video_poster %}poster="{{ page.video_poster | relative_url }}"{% endif %}>
       <source src="{{ page.video | relative_url }}" type="video/mp4" />
@@ -38,7 +38,7 @@ layout: default
   {% endif %}
 
   {% if page.gallery %}
-  <section class="section" data-reveal aria-label="Project images">
+  <section class="section" aria-label="Project images">
     <div class="project-gallery" id="gallery">
       {% for shot in page.gallery %}
       {%- assign shot_thumb = shot.thumb | default: shot.image -%}

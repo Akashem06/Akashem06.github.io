@@ -4,7 +4,7 @@ on:
     branches: [main]
   pull_request:
     branches: [main]
-  # Daily rebuild so the GitHub contribution heatmap / pinned repos stay fresh
+  # Daily rebuild so the GitHub, Substack, Monkeytype, Steam and Spotify data stay fresh
   # even with no content push. Manual trigger available too.
   schedule:
     - cron: "17 6 * * *"
@@ -49,6 +49,18 @@ jobs:
             substack-
       - name: Fetch Substack posts (public RSS)
         run: ruby script/fetch_substack.rb
+      - name: Fetch Monkeytype personal bests (public profile)
+        run: ruby script/fetch_monkeytype.rb
+      - name: Fetch Steam most played (needs the STEAM_API_KEY secret)
+        run: ruby script/fetch_steam.rb
+        env:
+          STEAM_API_KEY: ${{ secrets.STEAM_API_KEY }}
+      - name: Fetch Spotify listening (needs the three SPOTIFY_* secrets)
+        run: ruby script/fetch_spotify.rb
+        env:
+          SPOTIFY_CLIENT_ID: ${{ secrets.SPOTIFY_CLIENT_ID }}
+          SPOTIFY_CLIENT_SECRET: ${{ secrets.SPOTIFY_CLIENT_SECRET }}
+          SPOTIFY_REFRESH_TOKEN: ${{ secrets.SPOTIFY_REFRESH_TOKEN }}
       - name: Build site
         run: bundle exec jekyll build
         env:
@@ -96,6 +108,18 @@ jobs:
             substack-
       - name: Fetch Substack posts (public RSS)
         run: ruby script/fetch_substack.rb
+      - name: Fetch Monkeytype personal bests (public profile)
+        run: ruby script/fetch_monkeytype.rb
+      - name: Fetch Steam most played (needs the STEAM_API_KEY secret)
+        run: ruby script/fetch_steam.rb
+        env:
+          STEAM_API_KEY: ${{ secrets.STEAM_API_KEY }}
+      - name: Fetch Spotify listening (needs the three SPOTIFY_* secrets)
+        run: ruby script/fetch_spotify.rb
+        env:
+          SPOTIFY_CLIENT_ID: ${{ secrets.SPOTIFY_CLIENT_ID }}
+          SPOTIFY_CLIENT_SECRET: ${{ secrets.SPOTIFY_CLIENT_SECRET }}
+          SPOTIFY_REFRESH_TOKEN: ${{ secrets.SPOTIFY_REFRESH_TOKEN }}
       - name: Build site
         run: bundle exec jekyll build
         env:

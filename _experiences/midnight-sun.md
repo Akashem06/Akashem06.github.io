@@ -4,7 +4,7 @@ title: Vehicle Firmware Lead
 company_url: https://www.uwmidsun.com
 logo: /assets/images/experiences/midnight-sun.png
 location: Waterloo, ON
-type: Internship
+type: Design team
 start_date: Sept 2023
 end_date: Aug 2026
 stack:

@@ -60,23 +60,13 @@ html[data-theme="dark"] {
 }
 /* The hero + project-header blooms paint with `multiply`, which sinks the light
    washes into a dark canvas. Flip them to `screen` so the paint glows on night. */
-html[data-theme="dark"] .blob,
+
 html[data-theme="dark"] .article--project .article__header::before {
   mix-blend-mode: screen;
 }
 /* Theme leaks: a few hero pieces hardcode warm-paper values — a near-white stamp
    pill, a paper-white glow behind the name, and a near-white field-log card. They
    must go dark here or they glare on the charcoal. */
-html[data-theme="dark"] .stamp {
-  background: rgba(38, 32, 25, 0.72);
-}
-html[data-theme="dark"] .hero--home h1 {
-  text-shadow: 0 2px 22px rgba(0, 0, 0, 0.5);
-}
-html[data-theme="dark"] .log {
-  background: rgba(40, 34, 27, 0.85);
-  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.5), inset 0 0 0 1px var(--line);
-}
 
 /* ---- Unified accent (2026 professional pass) -------------------------------
    The site paints in ONE accent per theme — muted plum in light, soft gold in
@@ -113,6 +103,7 @@ html {
 
 body {
   margin: 0;
+  overflow-x: clip; /* header blooms bleed past their band without a sideways scroll */
   background: var(--bg);
   color: var(--text);
   font-family: var(--font-body);
@@ -152,7 +143,7 @@ body {
   z-index: -1;
   pointer-events: none;
   opacity: var(--grain-opacity);
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPScxNjAnIGhlaWdodD0nMTYwJz48ZmlsdGVyIGlkPSduJz48ZmVUdXJidWxlbmNlIHR5cGU9J2ZyYWN0YWxOb2lzZScgYmFzZUZyZXF1ZW5jeT0nMC44JyBudW1PY3RhdmVzPScyJyBzdGl0Y2hUaWxlcz0nc3RpdGNoJy8+PC9maWx0ZXI+PHJlY3Qgd2lkdGg9JzEwMCUnIGhlaWdodD0nMTAwJScgZmlsdGVyPSd1cmwoI24pJy8+PC9zdmc+");
 }
 
 h1,
@@ -264,22 +255,23 @@ hr {
 
 .skip-link {
   position: absolute;
-  left: -9999px;
-  top: 0;
+  left: var(--space-1);
+  top: var(--space-1);
   background: var(--accent);
   color: var(--bg);
   padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius);
   z-index: 100;
+  transform: translateY(-200%);
 }
 .skip-link:focus {
-  left: var(--space-1);
-  top: var(--space-1);
+  transform: none;
 }
 
 main {
   display: block;
   min-height: 60vh;
-  padding-block: clamp(var(--space-6), 7vw, var(--space-12));
+  padding-block: clamp(var(--space-3), 3vw, var(--space-6)) clamp(var(--space-6), 7vw, var(--space-12));
 }
 
 .section {
@@ -289,46 +281,16 @@ main {
   margin-bottom: 0;
 }
 
-.section-head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: var(--space-1) var(--space-2);
-  margin-bottom: var(--space-3);
-  border-top: 1px solid var(--border);
-  padding-top: var(--space-2);
-}
-/* Propaganda index numerals: auto-number each .section (01 — / 02 — …) via a
-   CSS counter, so headings get a stamped serial without any markup. The hero is
-   not a .section, so numbering starts at the first real content block. */
-main {
-  counter-reset: section;
-}
-.section {
-  counter-increment: section;
-}
-.section-head h2::before {
-  content: counter(section, decimal-leading-zero) ".\00a0";
-  color: var(--accent);
-}
-
-/* ---- Projects: editorial index ---------------------------------------------
-   Each project is a roomy row: number, 4:3 cover, a short title (split from its
-   colon subtitle in projects.html) + subtitle + stack, and the year. Each row is
-   a plain link that navigates to the project's own page. (see docs/02-tabs,
-   docs/03-user-interface) */
-/* ---- Projects & Blog: 2-up cards ------------------------------------------
-   The old editorial rows are retired for a responsive TWO-column card grid
-   (rounded card: cover on top, then title / subtitle / meta), collapsing to one
-   column on narrow screens (`.g2`). Projects and posts share `.pcard`, so the two
-   lists still read as siblings. Hover is ONE clean move: the card lifts and a soft
-   watercolor wash blooms up from its base (per-card --pcw, wet #bleed edge) — the
-   site's signature, nothing else competing. (see docs/03-user-interface) */
+/* ---- Projects & Blog: cards ------------------------------------------------
+   A 2-up grid of linked cards (cover on top, then kicker / title / subtitle /
+   stack), collapsing to one column on narrow screens (`.g2`). Featured projects
+   use `.pcard--wide`: a full-row split with the cover beside the text. Hover is
+   a 2px lift with a soft shadow and a slow zoom inside the cover frame.
+   (see docs/03-user-interface) */
 .pcards {
   display: grid;
   gap: var(--space-3);
-  margin-block: var(--space-4) var(--space-10);
+  margin-block: 0 var(--space-10);
 }
 .pcard {
   position: relative;
@@ -340,83 +302,77 @@ main {
   border: 1px solid var(--border);
   border-radius: var(--r);
   overflow: hidden;
-  isolation: isolate;
-  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+  transition: transform var(--speed) ease-out, box-shadow var(--speed) ease-out,
+    border-color var(--speed) ease-out;
 }
 .pcard:hover,
 .pcard:focus-visible {
-  transform: translateY(-5px);
-  box-shadow: 0 18px 40px rgba(60, 45, 35, 0.16);
-  border-color: color-mix(in srgb, var(--pcw, var(--accent)) 45%, var(--border));
+  text-decoration: none;
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-soft);
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--border));
+}
+.pcard:active {
+  transform: translateY(0);
 }
 .pcard:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
-}
-/* the whimsy: a watercolor wash blooms up from the card's base on hover */
-.pcard::after {
-  content: "";
-  position: absolute;
-  left: -10%;
-  right: -10%;
-  bottom: -32%;
-  height: 72%;
-  z-index: -1;
-  pointer-events: none;
-  border-radius: 50%;
-  background: radial-gradient(60% 100% at 50% 100%, color-mix(in srgb, var(--pcw, var(--accent)) 70%, transparent), transparent 72%);
-  filter: url(#bleed) blur(6px);
-  opacity: 0;
-  transform: translateY(14px) scale(0.9);
-  mix-blend-mode: multiply;
-  transition: opacity 0.3s ease, transform 0.35s ease;
-}
-html[data-theme="dark"] .pcard::after { mix-blend-mode: screen; }
-.pcard:hover::after,
-.pcard:focus-visible::after {
-  opacity: 0.5;
-  transform: translateY(0) scale(1);
 }
 .pcard__cover {
   display: block;
   width: 100%;
   aspect-ratio: 16 / 10;
   overflow: hidden;
+  background: var(--bg);
 }
 .pcard__cover img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   display: block;
-  transition: transform 0.35s ease;
+  transition: transform 0.4s ease-out;
 }
 .pcard:hover .pcard__cover img,
 .pcard:focus-visible .pcard__cover img {
-  transform: scale(1.04);
+  transform: scale(1.03);
 }
 .pcard__body {
   display: flex;
   flex-direction: column;
-  gap: 0.3rem;
+  gap: var(--space-1);
   padding: var(--space-3);
 }
+.pcard__kicker {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  margin: 0;
+  min-height: 1.4rem;
+}
 .pcard__chip {
-  align-self: flex-start;
   font-family: var(--font-mono);
   font-size: 0.62rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--accent-text);
-  border: 1px solid var(--accent);
+  color: var(--on-accent);
+  background: var(--accent-hover);
   border-radius: 999px;
-  padding: 2px 9px;
-  margin-bottom: 0.35rem;
+  padding: 3px 9px;
+}
+.pcard__year,
+.pcard__meta {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  color: var(--text-dim);
+  margin: 0;
 }
 .pcard__title {
   font-family: var(--font-display);
   font-weight: 400;
-  font-size: 1.6rem;
-  line-height: 1.06;
+  font-size: clamp(1.4rem, 1.2rem + 0.6vw, 1.7rem);
+  line-height: 1.08;
   letter-spacing: -0.01em;
   color: var(--text);
   margin: 0;
@@ -426,26 +382,53 @@ html[data-theme="dark"] .pcard::after { mix-blend-mode: screen; }
 .pcard__sub {
   color: var(--text-dim);
   line-height: 1.5;
-  margin: 0.15rem 0 0;
+  margin: 0;
   overflow-wrap: break-word;
 }
 .pcard__stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  list-style: none;
+  margin: var(--space-1) 0 0;
+  padding: 0;
+}
+.pcard__stack li {
   font-family: var(--font-mono);
-  font-size: 0.72rem;
-  letter-spacing: 0.03em;
+  font-size: 0.66rem;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--text-dim);
-  margin: 0.4rem 0 0;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 2px 9px;
 }
-.pcard__year {
-  font-family: var(--font-mono);
-  font-size: 0.74rem;
-  color: var(--accent-text);
-  margin-top: 0.5rem;
+/* Featured: a full-row split, cover left and text right, on wide screens. */
+.pcard--wide {
+  grid-column: 1 / -1;
 }
-/* per-card hover wash — unified to the site accent so the card grids read as one
-   cohesive brand (retired the rainbow-per-card cycle in the 2026 professional pass) */
-.pcard { --pcw: var(--plum); }
+@media (min-width: 881px) {
+  .pcard--wide {
+    display: grid;
+    grid-template-columns: 1.25fr 1fr;
+  }
+  .pcard--wide .pcard__cover {
+    aspect-ratio: auto;
+    height: 100%;
+    min-height: 340px;
+  }
+  .pcard--wide .pcard__body {
+    justify-content: center;
+    gap: var(--space-2);
+    padding: var(--space-4) var(--space-6);
+  }
+  .pcard--wide .pcard__title {
+    font-size: clamp(1.9rem, 1.4rem + 1.2vw, 2.5rem);
+  }
+  .pcard--wide .pcard__sub {
+    font-size: 1.0625rem;
+  }
+}
 /* two columns when the screen permits, one when it doesn't. Rows stretch so both
    cards match the taller one (extra space just sits empty at the card's base). */
 .g2 { grid-template-columns: repeat(2, 1fr); align-items: stretch; }
@@ -459,9 +442,6 @@ html[data-theme="dark"] .pcard::after { mix-blend-mode: screen; }
 .ph--6 { background: linear-gradient(135deg, var(--peach), var(--rose)); }
 .ph--7 { background: linear-gradient(135deg, var(--teal), var(--sage)); }
 .ph--8 { background: linear-gradient(135deg, var(--plum), var(--lav)); }
-/* (the .track editorial-row styles were retired — projects & blog now use the
-   .pcard 2-up card grid above. The .ph--N wash placeholders are still used by the
-   cards' coverless state.) */
 
 /* ---- Subscribe card (/blog/ Substack hub) ---------------------------------
    The primary action on the Substack-first blog: an accent-framed card wrapping
@@ -658,119 +638,130 @@ html[data-theme="dark"] .pcard::after { mix-blend-mode: screen; }
   line-height: 1.5;
 }
 
-/* ---- Experience: personnel files ------------------------------------------
-   Each role is a dossier card: crimson top edge, record tag, role title, a mono
-   metadata grid, highlight bullets, optional write-up. (see docs/02-tabs) */
-.files {
+/* ---- Experience: timeline -------------------------------------------------
+   One column of roles. A left rail carries the dates and a logo chip; a hairline
+   runs down the rail between roles. The body holds the title, a one-line meta,
+   the summary, highlights, tags and an optional photo strip. Collapses to a
+   single stack on phones. (see docs/02-tabs, docs/03-user-interface) */
+.role-list {
   list-style: none;
-  margin: 0;
+  margin: 0 0 var(--space-10);
   padding: 0;
+  max-width: 960px;
+}
+.role {
   display: grid;
-  gap: var(--space-3);
+  grid-template-columns: 150px 1fr;
+  gap: var(--space-6);
+  padding-block: var(--space-6);
+  border-top: 1px solid var(--border);
 }
-.file {
-  position: relative;
-  background: var(--bg-elev);
-  border: 1px solid var(--border);
-  border-top: 3px solid var(--accent);
-  border-radius: var(--r);
-  padding: var(--space-3);
+.role:first-child {
+  border-top: 0;
+  padding-top: 0;
 }
-.file__tag {
-  font-family: var(--font-mono);
-  font-size: 0.68rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--accent-text);
-  padding-right: 150px; /* reserve room for the top-right logo */
+.role__rail {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
 }
-.file__logo {
-  position: absolute;
-  top: var(--space-3);
-  right: var(--space-3);
-  height: 56px;
-  width: auto;
-  max-width: 132px;
-  object-fit: contain;
-  object-position: right center;
-  background: var(--logo-bg);
-  padding: 8px 10px;
-  border: 1px solid var(--border);
-  border-radius: 10px;
-}
-.file__role {
-  font-family: var(--font-display);
-  text-transform: uppercase;
-  font-size: 1.5rem;
-  color: var(--text);
-  margin: 0.3rem 0 0.8rem;
-  line-height: 1.1;
-  overflow-wrap: break-word;
-  padding-right: 150px; /* keep long titles clear of the logo */
-}
-.file__meta {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
-  gap: 14px;
+.role__dates {
+  margin: 0;
   font-family: var(--font-mono);
   font-size: 0.74rem;
+  letter-spacing: 0.06em;
+  line-height: 1.7;
+  text-transform: uppercase;
   color: var(--text-dim);
-  border-block: 1px solid var(--border);
-  padding-block: 12px;
-  margin-bottom: 0.8rem;
 }
-.file__meta b {
-  display: block;
-  color: var(--accent-text);
-  opacity: 0.8;
-  font-weight: 400;
-  font-size: 0.64rem;
-  letter-spacing: 0.1em;
+.role__logo {
+  width: 72px;
+  height: 72px;
+  object-fit: contain;
+  background: var(--logo-bg);
+  padding: 8px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
 }
-.file__highlights {
+.role__title {
   margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  color: var(--text);
+  text-wrap: balance;
+}
+.role__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-2);
+  margin: var(--space-1) 0 0;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+  color: var(--text-dim);
+}
+.role__meta a {
+  color: var(--accent-text);
+}
+.role__meta span::before {
+  content: "/";
+  margin-right: var(--space-2);
+  color: var(--border);
+}
+.role__note {
+  margin-top: var(--space-2);
+  color: var(--text);
+}
+.role__note p {
+  margin: 0 0 var(--space-1);
+}
+.role__highlights {
+  margin: var(--space-2) 0 0;
   padding-left: 1.1rem;
 }
-.file__note {
-  margin-top: 0.8rem;
-  color: var(--text-dim);
+.role__highlights li {
+  margin-bottom: 0.35rem;
 }
-.file .tags {
-  margin-top: 0.8rem;
+.role__highlights li::marker {
+  color: var(--accent);
 }
-/* Optional photo strip from the role (studio "gallery" field). Small, square-ish
-   thumbs that open in the shared lightbox; sits above the corner bloom (z-index). */
-.file__shots {
-  position: relative;
-  z-index: 1;
-  margin-top: 1rem;
+.role .tags {
+  margin-top: var(--space-2);
+}
+.role__shots {
+  margin-top: var(--space-2);
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
   gap: var(--space-1);
 }
-.file__shots .thumb {
+.role__shots .thumb {
   aspect-ratio: 1 / 1;
+  border-radius: 10px;
+  overflow: hidden;
 }
-.file__shots .thumb img {
+.role__shots .thumb img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   display: block;
 }
-/* On narrow cards the logo can't share the top row with the title, so let it
-   flow inline above the tag and drop the reserved padding. */
-@media (max-width: 560px) {
-  .file__logo {
-    position: static;
-    display: block;
-    margin-bottom: var(--space-2);
-    height: 48px;
-    max-width: 60%;
-    object-position: left center;
+@media (max-width: 700px) {
+  .role {
+    grid-template-columns: 1fr;
+    gap: var(--space-2);
+    padding-block: var(--space-4);
   }
-  .file__tag,
-  .file__role {
-    padding-right: 0;
+  .role__rail {
+    flex-direction: row-reverse;
+    justify-content: flex-end;
+    align-items: center;
+  }
+  .role__logo {
+    width: 52px;
+    height: 52px;
   }
 }
 
@@ -778,55 +769,15 @@ html[data-theme="dark"] .pcard::after { mix-blend-mode: screen; }
   color: var(--text-dim);
 }
 
-/* ---- Page header (eyebrow + title + lede) ---------------------------------
-   The standard top-of-page block. Gives the intro real breathing room before
-   the content below (fixes the cramped "summary jammed on content" pages). */
-.page-header {
-  margin-bottom: clamp(var(--space-6), 6vw, var(--space-10));
-}
-.page-header h1 {
-  font-size: clamp(2rem, 5vw, 3rem);
-  letter-spacing: -0.02em;
-  margin-bottom: 0;
-}
-.eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.6em;
-  margin-bottom: var(--space-2);
-  color: var(--plum);
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-}
-/* Small painted bar before the kicker. */
-.eyebrow::before {
-  content: "";
-  width: 1.4em;
-  height: 0.5em;
-  border-radius: 2px;
-  background: var(--plum);
-}
-.page-lede {
-  margin-top: var(--space-3);
-  max-width: 60ch;
-  color: var(--text-dim);
-  font-size: clamp(1.0625rem, 2vw, 1.25rem);
-  line-height: 1.5;
-}
-
 /* ---- Page masthead — bloom + title (replaces the old crimson banners) -------
    Echoes the home page: a small, static multi-colour watercolor bloom (wet
    url(#bleed) edges, breathing slowly) behind a big display title, with an
    optional mono eyebrow, a thin rule, and a lede. See _includes/masthead.html. */
 .masthead {
-  position: relative;
-  overflow: hidden; /* clips the bloom to the header band */
+  position: relative; /* the bloom bleeds past the band; body clips sideways */
   /* Compact/dense: sit the title close under the nav, not in a tall band. */
   padding-block: clamp(var(--space-2), 3vw, var(--space-4)) var(--space-2);
-  margin-bottom: clamp(var(--space-3), 3.5vw, var(--space-5, 40px));
+  margin-bottom: clamp(var(--space-4), 4vw, var(--space-6));
 }
 .masthead__inner {
   position: relative;
@@ -857,7 +808,7 @@ html[data-theme="dark"] .masthead__bloom {
 }
 /* Recipe 03 dials the wash back on the charcoal so night reads as tinted paint,
    not a bright bleed. (Inline --o only sets a custom prop, so this cleanly wins.) */
-html[data-theme="dark"] .mblob { opacity: 0.4; }
+html[data-theme="dark"] .mblob { opacity: 0.14; }
 @keyframes mbloom {
   0%, 100% { transform: translate(-50%, -50%) scale(1) rotate(0deg); }
   33%      { transform: translate(-47%, -54%) scale(1.08) rotate(5deg); }
@@ -902,17 +853,30 @@ html[data-theme="dark"] .mblob { opacity: 0.4; }
   font-size: clamp(1.0625rem, 2vw, 1.2rem);
   line-height: 1.55;
 }
-@media (prefers-reduced-motion: reduce) {
-  .mblob { animation: none; }
+/* One-time entrance on load: eyebrow, title, rule and lede rise in sequence. */
+@media (prefers-reduced-motion: no-preference) {
+  .masthead__inner > :not(.masthead__bloom) {
+    animation: enter-rise 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+  .masthead__title { animation-delay: 0.06s !important; }
+  .masthead__rule { animation-delay: 0.14s !important; }
+  .masthead__lede { animation-delay: 0.2s !important; }
+  .masthead__bloom { animation: enter-fade 1.2s ease-out both; }
+}
+@keyframes enter-rise {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes enter-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
 
 /* ---- Section-title bloom (concept 03) --------------------------------------
-   A soft multi-wash watercolor bloom seeps in behind a standalone section title
-   as it enters view — the masthead/home language, scaled down for in-page
-   headings (project Highlights/Challenges, post Related, …). Rides the reveal
-   system: the wash starts hidden only when reveal.js is active (html.reveal) and
-   fades in on .is-visible; otherwise (no-JS / reduced-motion) it's shown at once.
-   See _includes/bloom-head.html. */
+   A soft accent watercolor bloom behind a standalone section title, the
+   masthead/home language, scaled down for in-page
+   headings (project Highlights/Challenges, post Related, …). Static: the wash
+   is always shown. See _includes/bloom-head.html. */
 .bloom-head {
   position: relative;
   display: block;
@@ -937,13 +901,6 @@ html[data-theme="dark"] .mblob { opacity: 0.4; }
 }
 html[data-theme="dark"] .bloom-head__wash {
   mix-blend-mode: screen;
-}
-/* Only hide (then seep in) when the reveal system is actually running. */
-.reveal .bloom-head[data-reveal] .bloom-head__wash {
-  opacity: 0;
-}
-.reveal .bloom-head[data-reveal].is-visible .bloom-head__wash {
-  opacity: 1;
 }
 .bloom-head__wash i {
   position: absolute;
@@ -1010,12 +967,10 @@ html[data-theme="dark"] .bloom-head__wash i { opacity: 0.4; }
   color: var(--accent);
 }
 
-/* ---- Wash tabs (top-bar section nav) --------------------------------------
-   Section links live in the top bar. Each carries its own watercolor --wash
-   (set inline per link); on hover / focus / active a wash-tinted dab blooms
-   behind the label with a wet url(#wash-bloom) edge — painted, not a glow.
-   Brand sits left, tabs next, theme toggle far right; on mobile the tabs drop
-   to a scrollable second row. (see docs/03-user-interface) */
+/* ---- Section tabs (top-bar section nav) -----------------------------------
+   Mono uppercase links in one accent. An underline draws in from the left on
+   hover and stays on the active tab. On mobile the tabs drop to a scrollable
+   second row. (see docs/03-user-interface) */
 .nav__tabs {
   display: flex;
   align-items: center;
@@ -1026,53 +981,46 @@ html[data-theme="dark"] .bloom-head__wash i { opacity: 0.4; }
 }
 .nav__tab {
   position: relative;
-  z-index: 0;
   display: inline-flex;
   align-items: center;
-  padding: 0.5rem 0.7rem;
-  border-radius: 8px;
+  min-height: 44px;
+  padding: 0 0.7rem;
   font-family: var(--font-mono);
   text-transform: uppercase;
   letter-spacing: 0.06em;
   font-size: 0.75rem;
   color: var(--text-dim);
-  transition: color 0.18s ease-out;
+  transition: color var(--speed) ease-out;
 }
-/* the per-section watercolor bloom */
-.nav__tab::before {
+.nav__tab::after {
   content: "";
   position: absolute;
-  inset: 5px 2px;
-  z-index: -1;
-  border-radius: 8px;
-  background: var(--wash, var(--accent));
-  opacity: 0;
-  transform: scale(0.72);
-  filter: url(#wash-bloom);
-  transition: opacity 0.22s ease-out, transform 0.22s cubic-bezier(0.2, 1.2, 0.4, 1);
+  left: 0.7rem;
+  right: 0.7rem;
+  bottom: 9px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.2s ease-out;
 }
-.nav__tab:hover,
-.nav__tab[aria-current="page"] {
+.nav__tab:hover {
   color: var(--text);
   text-decoration: none;
 }
-.nav__tab:hover::before,
-.nav__tab:focus-visible::before,
-.nav__tab[aria-current="page"]::before {
-  opacity: 0.5;
-  transform: scale(1);
+.nav__tab[aria-current="page"] {
+  color: var(--accent-text);
+}
+.nav__tab:hover::after,
+.nav__tab[aria-current="page"]::after {
+  transform: scaleX(1);
 }
 .nav__tab:focus-visible {
   outline: 2px solid var(--accent);
-  outline-offset: 2px;
+  outline-offset: -2px;
+  border-radius: 6px;
   color: var(--text);
-}
-/* washes are pastel constants in both themes; ease them back on charcoal so the
-   off-white label stays legible over the active/hover dab. */
-html[data-theme="dark"] .nav__tab:hover::before,
-html[data-theme="dark"] .nav__tab:focus-visible::before,
-html[data-theme="dark"] .nav__tab[aria-current="page"]::before {
-  opacity: 0.4;
 }
 
 /* Hamburger button */
@@ -1123,12 +1071,6 @@ a.card:hover {
   box-shadow: var(--shadow-soft);
 }
 
-.card__meta {
-  color: var(--text-dim);
-  font-size: var(--step-small);
-  margin-bottom: var(--space-1);
-}
-
 .card__title {
   margin: 0 0 var(--space-1);
   font-size: var(--step-h3);
@@ -1138,41 +1080,6 @@ a.card:hover {
   display: grid;
   gap: var(--space-3);
   grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-}
-
-/* Photo card: fixed 3/2 media so every gallery tile is the same shape regardless
-   of the source photo's aspect ratio (the home "From the gallery" card pattern). */
-.card--photo {
-  padding: 0;
-  overflow: hidden;
-}
-.card__media {
-  display: block;
-  aspect-ratio: 3 / 2;
-  background: var(--bg);
-  overflow: hidden;
-}
-.card__media img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-  transition: transform var(--speed) ease-out;
-}
-.card--photo:hover .card__media img {
-  transform: scale(1.04);
-}
-/* Direct-child title (home "From the gallery" tiles): pad the caption itself. */
-.card--photo > .card__title {
-  padding: var(--space-2);
-  margin: 0;
-}
-/* Project cards wrap title + summary + tags in a padded block under the cover. */
-.card--photo .card__pad {
-  padding: var(--space-3);
-}
-.card--photo .card__pad .card__title {
-  margin: 0 0 var(--space-1);
 }
 
 /* Badges / tags */
@@ -1220,6 +1127,10 @@ a.card:hover {
   background: var(--ink);
   border-color: var(--ink);
 }
+.btn:active {
+  transform: translateY(0) scale(0.98);
+  box-shadow: none;
+}
 .btn--ghost {
   background: none;
   color: var(--plum);
@@ -1264,479 +1175,14 @@ a.card:hover {
   margin-top: var(--space-4);
 }
 
-/* ---- Card watercolor accents: corner bloom (rest) + wash (hover) -----------
-   Brings the home page's watercolor language to the inner-page cards so they
-   stop reading as plain boxes. ONE device — a soft corner bloom at rest that
-   opens into a fuller, #bleed-wet wash on hover — but TUNED PER PAGE (corner,
-   hue set, intensity) so resources / projects / experience each feel distinct
-   while sharing the DNA, the way each tab already has its own banner. (Blog now
-   uses the projects `.track` index instead of cards, so it's not in this set.)
-   The resting bloom uses a cheap blur(); the hover wash uses url(#bleed)
-   (defined once in default.html) for the ragged wet edge. Each card carries one
-   hue in --bw, used quiet in the corner and fuller on hover. multiply on paper →
-   screen on night, the same flip the hero blooms use. All pseudo-elements are
-   pointer-inert and sit under the content (lifted to z-index 1). Photo cards are
-   excluded — a wash over a photo just muddies it. (see docs/01-visual) */
-
-/* Resources (card-grid): warm hues, bloom from the BOTTOM-LEFT (a different corner). */
-.card-grid .card:not(.card--photo) {
-  --bw: var(--gold);
-  position: relative;
-  overflow: hidden;
-}
-.card-grid .card:not(.card--photo) > * { position: relative; z-index: 1; }
-.card-grid .card:not(.card--photo)::before {
-  content: ""; position: absolute; left: -32px; bottom: -32px;
-  width: 120px; height: 120px; border-radius: 50%; z-index: 0;
-  background: radial-gradient(circle, var(--bw), transparent 70%);
-  filter: blur(10px); opacity: 0.3; mix-blend-mode: multiply;
-  transition: opacity 0.3s ease, transform 0.3s ease; pointer-events: none;
-}
-.card-grid .card:not(.card--photo)::after {
-  content: ""; position: absolute; inset: 0; z-index: 0;
-  background: radial-gradient(120% 130% at 0% 100%, var(--bw), transparent 60%);
-  filter: url(#bleed) blur(6px); opacity: 0; mix-blend-mode: multiply;
-  transition: opacity 0.35s ease; pointer-events: none;
-}
-.card-grid .card:not(.card--photo):hover::before { opacity: 0.5; transform: scale(1.12); }
-.card-grid .card:not(.card--photo):hover::after { opacity: 0.42; }
-.card-grid .card:nth-child(4n + 1) { --bw: var(--gold); }
-.card-grid .card:nth-child(4n + 2) { --bw: var(--peach); }
-.card-grid .card:nth-child(4n + 3) { --bw: var(--tomato); }
-.card-grid .card:nth-child(4n + 4) { --bw: var(--rose); }
-
-/* Projects (tracklist rows): no resting bloom — the rows are busy — but a wet
-   wash sweeps in from the cover side on hover, hue cycled per row. */
-.track { --bw: var(--teal); position: relative; }
-.track__no, .track__cover, .track__main, .track__meta { position: relative; z-index: 1; }
-.track::after {
-  content: ""; position: absolute; inset: 0; z-index: 0;
-  background: linear-gradient(90deg, var(--bw), transparent 42%);
-  filter: url(#bleed); opacity: 0; mix-blend-mode: multiply;
-  transition: opacity 0.35s ease; pointer-events: none;
-}
-.track:hover::after,
-.track:focus-visible::after { opacity: 0.18; }
-.tracks .track:nth-child(6n + 1) { --bw: var(--teal); }
-.tracks .track:nth-child(6n + 2) { --bw: var(--gold); }
-.tracks .track:nth-child(6n + 3) { --bw: var(--sky); }
-.tracks .track:nth-child(6n + 4) { --bw: var(--rose); }
-.tracks .track:nth-child(6n + 5) { --bw: var(--sage); }
-.tracks .track:nth-child(6n + 6) { --bw: var(--lav); }
-
-/* Experience (dossier files): warm hues, bloom from the BOTTOM-RIGHT — clear of
-   the record tag and the top-right logo. */
-.file { --bw: var(--gold); overflow: hidden; }
-.file__tag, .file__role, .file__meta, .file__highlights,
-.file__note, .file .tags { position: relative; z-index: 1; }
-.file__logo { z-index: 1; }
-.file::before {
-  content: ""; position: absolute; right: -36px; bottom: -36px;
-  width: 150px; height: 150px; border-radius: 50%; z-index: 0;
-  background: radial-gradient(circle, var(--bw), transparent 70%);
-  filter: blur(12px); opacity: 0.26; mix-blend-mode: multiply;
-  transition: opacity 0.3s ease, transform 0.3s ease; pointer-events: none;
-}
-.file::after {
-  content: ""; position: absolute; inset: 0; z-index: 0;
-  background: radial-gradient(120% 130% at 100% 100%, var(--bw), transparent 62%);
-  filter: url(#bleed) blur(7px); opacity: 0; mix-blend-mode: multiply;
-  transition: opacity 0.35s ease; pointer-events: none;
-}
-.file:hover::before { opacity: 0.44; transform: scale(1.1); }
-.file:hover::after { opacity: 0.36; }
-.files .file:nth-child(4n + 1) { --bw: var(--gold); }
-.files .file:nth-child(4n + 2) { --bw: var(--peach); }
-.files .file:nth-child(4n + 3) { --bw: var(--teal); }
-.files .file:nth-child(4n + 4) { --bw: var(--rose); }
+/* ---- Card watercolor accents: hover wash ------------------------------------
+   Resource cards open a soft accent wash with a wet url(#bleed) edge on hover;
+   nothing sits on them at rest. multiply on paper, screen on night. Photo cards
+   are excluded (a wash over a photo muddies it). (see docs/01-visual) */
 
 /* On night the washes glow on the charcoal instead of sinking into it. */
 html[data-theme="dark"] .card-grid .card::before,
-html[data-theme="dark"] .card-grid .card::after,
-html[data-theme="dark"] .track::after,
-html[data-theme="dark"] .file::before,
-html[data-theme="dark"] .file::after { mix-blend-mode: screen; }
-
-/* ===========================================================================
-   HOME — watercolor bloom hero (direction 12/13)
-   A two-column hero: name + lede over a concentrated, living watercolor splash
-   on the left, the "field log" card on the right. Below: a borderless bento
-   gallery, watercolor project cards, and a writing strip. (see docs/01-visual)
-   ========================================================================== */
-.hero--home {
-  display: grid;
-  grid-template-columns: 1.1fr 0.9fr;
-  gap: 44px;
-  align-items: center;
-  padding-block: clamp(var(--space-4), 6vw, var(--space-8));
-}
-.hero__left {
-  position: relative;
-}
-
-/* concentrated paint splash, sitting only behind the name block */
-.splash {
-  position: absolute;
-  left: -30px;
-  top: -40px;
-  width: 480px;
-  height: 320px;
-  max-width: 120%;
-  z-index: 0;
-  pointer-events: none;
-}
-.blob {
-  position: absolute;
-  border-radius: 50%;
-  filter: url(#bleed) blur(7px);
-  mix-blend-mode: multiply;
-  transform-origin: center;
-  will-change: transform;
-  animation-iteration-count: infinite;
-  animation-timing-function: ease-in-out;
-}
-/* ★ Living bloom: each blob drifts in a different direction and breathes. */
-.blob:nth-child(1) { animation-name: driftA; animation-duration: 9s; }
-.blob:nth-child(2) { animation-name: driftB; animation-duration: 11s; animation-delay: -2s; }
-.blob:nth-child(3) { animation-name: driftC; animation-duration: 8s; animation-delay: -4s; }
-.blob:nth-child(4) { animation-name: driftB; animation-duration: 12s; animation-delay: -1s; }
-.blob:nth-child(5) { animation-name: driftA; animation-duration: 10s; animation-delay: -3s; }
-.blob:nth-child(6) { animation-name: driftC; animation-duration: 13s; animation-delay: -5s; }
-.blob:nth-child(7) { animation-name: driftB; animation-duration: 9s; animation-delay: -2s; }
-.blob:nth-child(8) { animation-name: driftA; animation-duration: 11s; animation-delay: -6s; }
-.blob:nth-child(9) { animation-name: driftC; animation-duration: 10s; animation-delay: -3s; }
-@keyframes driftA { 0% { transform: translate(0, 0) scale(1); } 50% { transform: translate(26px, -20px) scale(1.12); } 100% { transform: translate(0, 0) scale(1); } }
-@keyframes driftB { 0% { transform: translate(0, 0) scale(1.06); } 50% { transform: translate(-24px, 18px) scale(0.9); } 100% { transform: translate(0, 0) scale(1.06); } }
-@keyframes driftC { 0% { transform: translate(0, 0) rotate(0); } 50% { transform: translate(16px, 22px) scale(1.1) rotate(8deg); } 100% { transform: translate(0, 0) rotate(0); } }
-
-.stamp {
-  position: relative;
-  display: inline-block;
-  font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--plum);
-  background: rgba(247, 242, 233, 0.7);
-  box-shadow: inset 0 0 0 1.5px var(--plum);
-  padding: 6px 12px;
-  transform: rotate(-2deg);
-  margin-bottom: 22px;
-  -webkit-backdrop-filter: blur(2px);
-  backdrop-filter: blur(2px);
-}
-.hero--home h1 {
-  position: relative;
-  font-size: clamp(46px, 7vw, 84px);
-  line-height: 0.92;
-  margin-bottom: 14px;
-  color: var(--ink);
-  text-shadow: 0 2px 16px rgba(247, 242, 233, 0.7);
-}
-.roles {
-  position: relative;
-  font-family: var(--font-mono);
-  font-size: 13px;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--ink-soft);
-  margin-bottom: 18px;
-}
-.roles b {
-  color: var(--plum);
-  font-weight: 600;
-}
-.lead {
-  position: relative;
-  max-width: 46ch;
-  color: var(--ink);
-  font-size: 1.0625rem;
-  margin-bottom: 24px;
-}
-.hero--home .btn-row {
-  position: relative;
-}
-
-/* field log — the card he loves */
-.log {
-  position: relative;
-  background: rgba(255, 253, 248, 0.92);
-  -webkit-backdrop-filter: blur(3px);
-  backdrop-filter: blur(3px);
-  border-radius: var(--r);
-  padding: 8px 26px 14px;
-  box-shadow: 0 18px 44px rgba(91, 74, 138, 0.16);
-}
-.log-head {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--plum);
-  padding: 18px 0 10px;
-  border-bottom: 1px solid var(--line);
-}
-.entry {
-  display: grid;
-  grid-template-columns: auto 1fr;
-  gap: 14px;
-  padding: 18px 0;
-  border-bottom: 1px solid var(--line);
-}
-.entry:last-child {
-  border-bottom: 0;
-}
-.ed {
-  width: 11px;
-  height: 11px;
-  border-radius: 50%;
-  margin-top: 6px;
-}
-.ed.live {
-  background: #5fae6a;
-  box-shadow: 0 0 0 4px rgba(95, 174, 106, 0.22);
-  animation: pulse 2s infinite;
-}
-@keyframes pulse {
-  50% { box-shadow: 0 0 0 8px rgba(95, 174, 106, 0); }
-}
-.ed.b { background: var(--peach); }
-.ed.c { background: var(--sky); }
-.ekind {
-  font-family: var(--font-mono);
-  font-size: 10px;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--ink-soft);
-  margin-bottom: 3px;
-}
-.entry h3 {
-  font-size: 21px;
-  line-height: 1.04;
-  margin: 0 0 4px;
-}
-.entry p {
-  font-size: 14px;
-  color: var(--ink-soft);
-  margin: 0;
-}
-.entry .thumb {
-  margin-top: 8px;
-  width: 100%;
-  height: 84px;
-  object-fit: cover;
-  border-radius: 10px;
-  display: block;
-  cursor: default;
-}
-
-/* section heads (home — no auto-numbering, unlike inner-page .section-head) */
-.sec-head {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: var(--space-2);
-  margin-bottom: 28px;
-}
-.sec-head h2 {
-  font-size: clamp(28px, 4vw, 40px);
-  margin: 0;
-}
-.sec-head a {
-  font-family: var(--font-mono);
-  font-size: 12px;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--plum);
-  white-space: nowrap;
-}
-
-/* modern borderless bento gallery */
-.bento {
-  display: grid;
-  grid-template-columns: repeat(6, 1fr);
-  grid-auto-rows: 200px;
-  gap: 14px;
-}
-.cell {
-  position: relative;
-  overflow: hidden;
-  border-radius: var(--r);
-  background: #e9e0cf;
-  box-shadow: 0 8px 22px rgba(39, 34, 32, 0.08);
-  transition: box-shadow 0.3s, transform 0.3s;
-}
-.cell img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-  transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
-  filter: saturate(0.97);
-}
-.cell::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(180deg, transparent 45%, rgba(30, 24, 30, 0.55));
-  opacity: 0.55;
-  transition: opacity 0.3s;
-}
-.cell .cap {
-  position: absolute;
-  left: 16px;
-  bottom: 14px;
-  z-index: 2;
-  color: #fff;
-  transform: translateY(6px);
-  opacity: 0.9;
-  transition: 0.3s;
-}
-.cell .cap b {
-  display: block;
-  font-family: var(--font-display);
-  font-weight: 400;
-  font-size: 19px;
-  line-height: 1;
-}
-.cell .cap span {
-  font-family: var(--font-mono);
-  font-size: 10px;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  opacity: 0.85;
-}
-.cell:hover {
-  box-shadow: 0 16px 40px rgba(91, 74, 138, 0.22);
-  transform: translateY(-3px);
-  text-decoration: none;
-}
-.cell:hover img { transform: scale(1.07); }
-.cell:hover::after { opacity: 0.8; }
-.cell:hover .cap { transform: translateY(0); opacity: 1; }
-.c1 { grid-column: span 3; grid-row: span 2; }
-.c2 { grid-column: span 3; }
-.c3 { grid-column: span 3; }
-.c4 { grid-column: span 2; }
-.c5 { grid-column: span 2; }
-.c6 { grid-column: span 2; }
-
-/* watercolor project cards */
-.two {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 20px;
-}
-.pcard {
-  position: relative;
-  background: var(--paper-elev);
-  border-radius: var(--r);
-  padding: 28px;
-  box-shadow: 0 10px 26px rgba(39, 34, 32, 0.07);
-  overflow: hidden;
-  color: inherit;
-  transition: transform 0.25s, box-shadow 0.25s;
-}
-.pcard:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 18px 40px rgba(91, 74, 138, 0.16);
-  text-decoration: none;
-}
-.pcard::before {
-  content: "";
-  position: absolute;
-  right: -30px;
-  top: -30px;
-  width: 120px;
-  height: 120px;
-  border-radius: 50%;
-  filter: blur(9px);
-  opacity: 0.5;
-}
-.pcard:nth-child(1)::before { background: radial-gradient(circle, var(--teal), transparent 70%); }
-.pcard:nth-child(2)::before { background: radial-gradient(circle, var(--rose), transparent 70%); }
-.pcard h3 {
-  position: relative;
-  font-size: 24px;
-  margin-bottom: 8px;
-}
-.pcard p {
-  position: relative;
-  font-size: 15px;
-  color: var(--ink-soft);
-  margin-bottom: 16px;
-}
-.pcard .tags { position: relative; }
-
-/* writing strip */
-.posts {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
-}
-.post {
-  display: block;
-  border-left: 2px solid var(--plum);
-  padding: 4px 0 4px 16px;
-  color: inherit;
-}
-.post:hover { text-decoration: none; }
-.post .date {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--ink-soft);
-  margin-bottom: 6px;
-}
-.post h3 {
-  font-size: 22px;
-  line-height: 1.12;
-  margin-bottom: 8px;
-}
-.post p {
-  font-size: 14px;
-  color: var(--ink-soft);
-  margin: 0;
-}
-
-/* on-load reveals (the bloom "settles in") */
-.hero--home .stamp { animation: rise 0.7s 0.05s both; }
-.hero--home h1 { animation: bloomIn 1.1s 0.15s both; }
-.hero--home .roles { animation: rise 0.7s 0.35s both; }
-.hero--home .lead { animation: rise 0.7s 0.5s both; }
-.hero--home .btn-row { animation: rise 0.7s 0.65s both; }
-.hero--home .splash { animation: fadeScale 1.4s 0.1s both; }
-.hero--home .log { animation: rise 0.8s 0.4s both; }
-@keyframes bloomIn { from { opacity: 0; filter: blur(16px); transform: translateY(14px) scale(0.98); } to { opacity: 1; filter: blur(0); transform: none; } }
-@keyframes rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
-@keyframes fadeScale { from { opacity: 0; transform: scale(0.8); } to { opacity: 1; transform: scale(1); } }
-
-@media (max-width: 860px) {
-  .hero--home { grid-template-columns: 1fr; }
-  .splash { width: 360px; height: 260px; }
-  .bento { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 160px; }
-  .c1 { grid-column: span 2; grid-row: span 2; }
-  .c2, .c3, .c4, .c5, .c6 { grid-column: span 1; grid-row: span 1; }
-  .two, .posts { grid-template-columns: 1fr; }
-}
-
-/* Honor reduced motion: hold the bloom still, keep everything visible. The drift
-   + load reveals are decorative, so when the OS asks for less motion we drop
-   them entirely (nothing is hidden behind an animation). */
-@media (prefers-reduced-motion: reduce) {
-  .blob,
-  .ed.live,
-  .hero--home .stamp,
-  .hero--home h1,
-  .hero--home .roles,
-  .hero--home .lead,
-  .hero--home .btn-row,
-  .hero--home .splash,
-  .hero--home .log {
-    animation: none !important;
-  }
-}
+html[data-theme="dark"] .card-grid .card::after { mix-blend-mode: screen; }
 
 .gallery-empty {
   text-align: center;
@@ -2168,272 +1614,6 @@ html[data-theme="dark"] .gallery-rail {
   background: #000;
 }
 
-/* ---- Experience timeline --------------------------------------------------- */
-.timeline {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-4);
-}
-.timeline__item {
-  display: grid;
-  grid-template-columns: 64px 1fr;
-  gap: var(--space-3);
-  align-items: start;
-}
-.timeline__logo {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 64px;
-  height: 64px;
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  background: var(--bg-elev);
-  overflow: hidden;
-}
-.timeline__logo img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  padding: 6px;
-}
-.timeline__head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: var(--space-2);
-}
-.timeline__title {
-  margin: 0;
-  font-size: var(--step-h3);
-}
-.timeline__type {
-  align-self: center;
-}
-.timeline__meta {
-  color: var(--text-dim);
-  font-size: var(--step-small);
-  margin: var(--space-1) 0 0;
-}
-.timeline__highlights {
-  margin: var(--space-2) 0 0;
-  padding-left: 1.2em;
-}
-.timeline__highlights li {
-  margin-bottom: var(--space-1);
-}
-.timeline__body .tags {
-  margin-top: var(--space-2);
-}
-.timeline__note {
-  margin-top: var(--space-2);
-  color: var(--text-dim);
-}
-
-@media (max-width: 640px) {
-  .timeline__item {
-    grid-template-columns: 48px 1fr;
-    gap: var(--space-2);
-  }
-  .timeline__logo {
-    width: 48px;
-    height: 48px;
-  }
-}
-
-/* ---- Projects: timeline-style rows ----------------------------------------- */
-/* Reuses the experience timeline rhythm but with a wider 3:2 cover (not the 64px
-   logo chip) and the whole row as a clickable card. */
-.timeline--projects .timeline__item {
-  grid-template-columns: 200px 1fr;
-  gap: var(--space-4);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  background: var(--bg-elev);
-  padding: var(--space-3);
-  transition: transform var(--speed) ease-out, border-color var(--speed) ease-out,
-    box-shadow var(--speed) ease-out;
-}
-.timeline--projects .timeline__item--text {
-  grid-template-columns: 1fr;
-}
-.timeline--projects .timeline__item:hover {
-  transform: translateY(-3px);
-  border-color: var(--accent);
-  box-shadow: var(--shadow-soft);
-}
-/* `display: contents` lets the wrapping <a> stay fully clickable while its two
-   children (media + body) become the cells of the .timeline__item grid. */
-.project-row {
-  display: contents;
-  color: inherit;
-}
-.project-row:hover {
-  text-decoration: none;
-}
-.project-row__media {
-  display: block;
-  aspect-ratio: 3 / 2;
-  border-radius: var(--radius);
-  overflow: hidden;
-  background: var(--bg);
-}
-.project-row__media img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-  transition: transform var(--speed) ease-out;
-}
-.timeline--projects .timeline__item:hover .project-row__media img {
-  transform: scale(1.04);
-}
-.project-row__summary {
-  max-width: 70ch;
-  margin: var(--space-1) 0 0;
-}
-
-@media (max-width: 640px) {
-  .timeline--projects .timeline__item {
-    grid-template-columns: 1fr;
-    gap: var(--space-2);
-  }
-  .project-row__media {
-    max-height: 220px;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .timeline--projects .timeline__item,
-  .project-row__media img {
-    transition: none;
-  }
-  .timeline--projects .timeline__item:hover {
-    transform: none;
-  }
-  .timeline--projects .timeline__item:hover .project-row__media img {
-    transform: none;
-  }
-}
-
-/* ---- Carousel (home "From the gallery") ------------------------------------ */
-/* Manual horizontal scroll-snap strip of the newest gallery items. Native swipe
-   works with no JS; carousel.js only reveals/steps the arrow buttons. No autoplay. */
-.carousel {
-  position: relative;
-}
-.carousel__track {
-  display: flex;
-  gap: var(--space-3);
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  -webkit-overflow-scrolling: touch;
-  scrollbar-width: none; /* Firefox — hide the bar; swipe/scroll still works */
-  -ms-overflow-style: none; /* old Edge/IE */
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-.carousel__track::-webkit-scrollbar {
-  display: none; /* Chrome/Safari */
-}
-.carousel__slide {
-  flex: 0 0 clamp(240px, 70%, 340px);
-  scroll-snap-align: start;
-}
-.carousel__arrow {
-  position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 44px;
-  height: 44px;
-  border: 1px solid var(--border);
-  border-radius: 50%;
-  background: var(--bg-elev);
-  color: var(--text);
-  font-size: 1.5rem;
-  line-height: 1;
-  cursor: pointer;
-  box-shadow: var(--shadow-soft);
-  transition: border-color var(--speed) ease-out, color var(--speed) ease-out;
-  z-index: 1;
-}
-.carousel__arrow:hover {
-  border-color: var(--accent);
-  color: var(--accent);
-}
-.carousel__arrow:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
-}
-.carousel__arrow:disabled {
-  opacity: 0.35;
-  cursor: default;
-  box-shadow: none;
-}
-.carousel__arrow[hidden] {
-  display: none;
-}
-.carousel__arrow--prev {
-  left: calc(-1 * var(--space-2));
-}
-.carousel__arrow--next {
-  right: calc(-1 * var(--space-2));
-}
-/* Touch devices swipe — hide the arrows there. */
-@media (hover: none) {
-  .carousel__arrow {
-    display: none;
-  }
-}
-/* Pagination dots (built in carousel.js) — position + jump-to-slide. Shown on all
-   devices since they're the touch affordance once arrows are hidden. */
-.carousel__dots {
-  display: flex;
-  justify-content: center;
-  gap: var(--space-1);
-  margin-top: var(--space-2);
-}
-.carousel__dot {
-  padding: 8px; /* small visual dot, ~24px tap target */
-  border: 0;
-  background: transparent;
-  cursor: pointer;
-  line-height: 0;
-}
-.carousel__dot::before {
-  content: "";
-  display: block;
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--border);
-  transition: background var(--speed) ease-out, transform var(--speed) ease-out;
-}
-.carousel__dot.is-active::before {
-  background: var(--accent);
-  transform: scale(1.25);
-}
-.carousel__dot:hover::before {
-  background: var(--accent-hover);
-}
-.carousel__dot:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
-  border-radius: 50%;
-}
-@media (prefers-reduced-motion: reduce) {
-  .carousel__dot::before {
-    transition: none;
-  }
-}
-
 /* ---- Footer ---------------------------------------------------------------- */
 .site-footer {
   border-top: 1px solid var(--border);
@@ -2492,22 +1672,6 @@ html[data-theme="dark"] .gallery-rail {
   }
 }
 
-/* ---- Scroll reveal (progressive enhancement) ------------------------------
-   Elements are hidden ONLY under html.reveal, which the pre-paint script adds
-   solely when JS + IntersectionObserver are available AND motion is allowed.
-   Without JS, or with reduced motion, content shows by default — never trapped
-   hidden. reveal.js adds .is-visible as each element scrolls into view. */
-.reveal [data-reveal] {
-  opacity: 0;
-  transform: translateY(18px);
-  transition: opacity 0.5s ease-out, transform 0.5s ease-out;
-  will-change: opacity, transform;
-}
-.reveal [data-reveal].is-visible {
-  opacity: 1;
-  transform: none;
-}
-
 /* ===========================================================================
    HUMAN PASS (2026) — de-AI polish. Two moves, reversible by deleting the blocks
    below: (1) the watercolor blooms read as painted BLOTS, not floating glowing
@@ -2519,7 +1683,7 @@ html[data-theme="dark"] .gallery-rail {
    The blooms used to breathe/drift on a loop — a perfect glowing circle that
    floats = the classic "AI orb". Hold them still and break the circle into an
    organic, hand-painted blot; the ragged url(#bleed) edge sells the paint. */
-.blob,
+
 .mblob,
 .sblob,
 .bloom-head__wash i {
@@ -2527,21 +1691,17 @@ html[data-theme="dark"] .gallery-rail {
 }
 .mblob:nth-child(3n + 1),
 .sblob:nth-child(3n + 1),
-.blob:nth-child(3n + 1),
-.bloom-head__wash i:nth-child(3n + 1) { border-radius: 47% 53% 58% 42% / 55% 47% 53% 45%; }
+.bloom-head__wash i:nth-child(3n + 1){ border-radius: 47% 53% 58% 42% / 55% 47% 53% 45%; }
 .mblob:nth-child(3n + 2),
 .sblob:nth-child(3n + 2),
-.blob:nth-child(3n + 2),
-.bloom-head__wash i:nth-child(3n + 2) { border-radius: 63% 37% 45% 55% / 42% 61% 39% 58%; }
+.bloom-head__wash i:nth-child(3n + 2){ border-radius: 63% 37% 45% 55% / 42% 61% 39% 58%; }
 .mblob:nth-child(3n),
 .sblob:nth-child(3n),
-.blob:nth-child(3n),
-.bloom-head__wash i:nth-child(3n)     { border-radius: 38% 62% 55% 45% / 60% 40% 58% 42%; }
+.bloom-head__wash i:nth-child(3n){ border-radius: 38% 62% 55% 45% / 60% 40% 58% 42%; }
 
 /* (2a) HAND-DRAWN UNDERLINES — brushed, hand-inked strokes on running-prose
    links (never nav/cards/buttons). currentColor keeps them on the section accent. */
 .article__body a:not(.btn),
-.page-lede a,
 .masthead__lede a,
 .article__summary a {
   text-decoration: underline;
@@ -2551,41 +1711,14 @@ html[data-theme="dark"] .gallery-rail {
   text-decoration-skip-ink: none;
 }
 .article__body a:not(.btn):hover,
-.page-lede a:hover,
 .masthead__lede a:hover,
 .article__summary a:hover {
   text-decoration-color: currentColor;
 }
-/* "view all" / section links: a wobbly brushed underline that paints in on hover */
-.sec-head a,
-.section-head a { position: relative; }
-.sec-head a::after,
-.section-head a::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: -3px;
-  height: 3px;
-  background: currentColor;
-  border-radius: 3px;
-  filter: url(#brush);
-  opacity: 0.7;
-  transform: scaleX(0);
-  transform-origin: left center;
-  transition: transform 0.28s ease;
-}
-.sec-head a:hover::after,
-.section-head a:hover::after { transform: scaleX(1); }
 
 /* (2b) DECKLED RULES — a torn-stock wobble on the thin dividers. */
 hr,
 .masthead__rule { filter: url(#brush); }
-
-@media (prefers-reduced-motion: reduce) {
-  .sec-head a::after,
-  .section-head a::after { transition: none; }
-}
 
 /* ---- Reduced motion -------------------------------------------------------- */
 @media (prefers-reduced-motion: reduce) {

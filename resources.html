@@ -11,7 +11,7 @@ resources: []
 
 <div class="container">
   {% if page.resources.size > 0 %}
-  <div class="card-grid" data-reveal>
+  <div class="card-grid">
     {% for r in page.resources %}
     <a class="card" href="{{ r.url }}"{% if r.url != "#" %} rel="noopener" target="_blank"{% endif %}>
       <h2 class="card__title">{{ r.title }}</h2>

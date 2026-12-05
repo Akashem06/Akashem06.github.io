@@ -20,21 +20,20 @@ home:
   kicker: ""
   name:   "Aryan Kashem"
   lead: >-
-    Embedded firmware engineer at Waterloo who shoots photos and draws.
-    I enjoy Bare-metal systems and controls problems. I spend my free time with a camera and a sketchbook.
-  meta: "Embedded firmware engineer, photographer, and sketch artist. Firmware, photography, sketches, and travel, gathered in one place."
+    Computer engineering student at the University of Waterloo. Love firmware and deep science technology.
+  meta: "Computer engineering student at the University of Waterloo building firmware and hardware. Projects, experience, photography and art in one place."
   # The five section doors, in order. label/sub are yours to edit; url,
-  # type, and wash wire the color + hover behaviour (leave those alone
+  # and type wire the hover behaviour (leave those alone
   # unless you're moving a section).
   # Order matches the top-bar nav (minus Home): Projects · Experience ·
   # Photography · Art · Me · Blog.
   doors:
-    - { label: "Projects",    sub: "firmware & systems", url: "/projects/",    type: "project",    wash: "sage"  }
-    - { label: "Experience",  sub: "the résumé",         url: "/experiences/", type: "experience", wash: "gold"  }
-    - { label: "Photography", sub: "where I've been",    url: "/photography/", type: "photo",      wash: "sky"   }
-    - { label: "Art",         sub: "my studies",         url: "/art/",         type: "art",        wash: "peach" }
-    - { label: "Me",          sub: "off the clock",      url: "/me/",          type: "me",         wash: "lilac" }
-    - { label: "Blog",        sub: "notes & essays",     url: "/blog/",        type: "writing",    wash: "rose"  }
+    - { label: "Projects",    sub: "firmware & systems", url: "/projects/",    type: "project" }
+    - { label: "Experience",  sub: "the résumé",         url: "/experiences/", type: "experience" }
+    - { label: "Photography", sub: "where I've been",    url: "/photography/", type: "photo" }
+    - { label: "Art",         sub: "my studies",         url: "/art/",         type: "art" }
+    - { label: "Me",          sub: "off the clock",      url: "/me/",          type: "me" }
+    - { label: "Blog",        sub: "notes & essays",     url: "/blog/",        type: "writing" }
 
 blog:
   subscribe: "New writing, in your inbox."
@@ -68,16 +67,6 @@ resources:
 # ---------------------------------------------------------------------
 me:
   meta:  "Films I love (Letterboxd), music on repeat (Spotify)"
-
-  # ---- On repeat (Spotify) -----------------------------------------
-  # Paste the Spotify URI id of a playlist/album/artist. Get it from the
-  # track/playlist "Share → Copy link"; the id is the bit after /playlist/
-  # (or /artist/, /album/) and before the "?". `type` is playlist|artist|album.
-  spotify:
-    type: "playlist"
-    id:   "44zLTa1nXiRS2zHCimGDXJ"   # TODO: swap for your own playlist/artist id
-    label: "My goto playlist"
-    profile: "https://open.spotify.com/user/qxbgjzwml4blsvbxx9fm9xf3e"
 
   # ---- Watching (Letterboxd) ---------------------------------------
   # username powers the profile link. `films` is a hand-picked favourites

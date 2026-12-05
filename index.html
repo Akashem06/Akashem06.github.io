@@ -8,8 +8,8 @@ title: Aryan Kashem
   The home landing is "the collage": name + roles + one line, with the actual WORK
   (photography + sketches + project shots, balanced so no one source dominates)
   collaged across the whole background, heavily washed so type dominates. The wall drifts with the cursor (parallax); hovering a section door
-  lights its color wash AND floats that section's images forward. Locked to the
-  "dense" pack. The centre is a static WATERCOLOR BLOOM (4 accent-led washes with
+  lights an accent wash AND floats that section's images forward. Locked to the
+  "dense" pack. The centre is a static WATERCOLOR BLOOM (4 accent washes with
   wet #bleed edges, breathing slowly, no cursor-tracking); a soft paper halo hugs
   the name so it keeps contrast over the colour. All styles inline + scoped under
   .stage so it never leaks into the other pages. (see docs/03-user-interface)
@@ -43,13 +43,13 @@ title: Aryan Kashem
     {% for p in photo_wall %}<span class="ctile" data-type="photo"><img src="{{ p.thumb | default: p.image | relative_url }}" alt="" loading="lazy" decoding="async" fetchpriority="low"/></span>{% endfor %}
   </div>
 
-  {%- comment -%} legibility scrim + a centered multi-colour watercolor bloom {%- endcomment -%}
+  {%- comment -%} legibility scrim + a centered watercolor bloom in the accent only {%- endcomment -%}
   <div class="stage__scrim" aria-hidden="true"></div>
   <div class="stage__splash" aria-hidden="true">
     <span class="sblob" style="--wash:var(--plum);  --l:47%; --t:41%; --s:360px; --o:.5;  --dur:17s; --delay:0s"></span>
-    <span class="sblob" style="--wash:var(--lav);   --l:56%; --t:45%; --s:320px; --o:.42; --dur:19s; --delay:-3s"></span>
-    <span class="sblob" style="--wash:var(--rose);  --l:42%; --t:48%; --s:280px; --o:.36; --dur:20s; --delay:-6s"></span>
-    <span class="sblob" style="--wash:var(--gold);  --l:57%; --t:37%; --s:250px; --o:.34; --dur:16s; --delay:-9s"></span>
+    <span class="sblob" style="--wash:var(--plum);  --l:56%; --t:45%; --s:320px; --o:.26; --dur:19s; --delay:-3s"></span>
+    <span class="sblob" style="--wash:var(--plum);  --l:42%; --t:48%; --s:280px; --o:.2;  --dur:20s; --delay:-6s"></span>
+    <span class="sblob" style="--wash:var(--plum);  --l:57%; --t:37%; --s:250px; --o:.16; --dur:16s; --delay:-9s"></span>
   </div>
 
   {%- comment -%} All hero copy + door labels live in _data/content.yml (site.data.content.home) {%- endcomment -%}
@@ -62,7 +62,7 @@ title: Aryan Kashem
     <nav class="enter" aria-label="Sections">
       {%- for d in home.doors -%}
       {%- unless site.features.blog -%}{%- if d.url == '/blog/' -%}{%- continue -%}{%- endif -%}{%- endunless -%}
-      <a class="door" href="{{ d.url | relative_url }}" data-type="{{ d.type }}" style="--wash:var(--{{ d.wash }})"><span>{{ d.label }}</span><small>{{ d.sub }}</small></a>
+      <a class="door" href="{{ d.url | relative_url }}" data-type="{{ d.type }}"><span>{{ d.label }}</span><small>{{ d.sub }}</small></a>
       {%- endfor -%}
     </nav>
   </div>
@@ -107,7 +107,7 @@ title: Aryan Kashem
   .stage__scrim{position:absolute;inset:0;z-index:1;pointer-events:none;
     background:radial-gradient(70% 60% at 50% 40%,color-mix(in srgb,var(--bg) 82%,transparent),transparent 75%)}
 
-  /* ---- centered watercolor bloom: a contained multi-colour explosion, static.
+  /* ---- centered watercolor bloom: accent washes at stepped opacity, static.
      Each blob carries its own wash, position (--l/--t), size (--s), opacity (--o)
      and a slow out-of-phase breathe. multiply on paper → screen on night. ---- */
   .stage__splash{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden;
@@ -135,7 +135,7 @@ title: Aryan Kashem
   .kick b{color:var(--accent);font-weight:400}
   .bigname{font-family:var(--font-display);font-weight:400;line-height:.92;letter-spacing:-.015em;
     font-size:clamp(3.2rem,12vw,7.5rem);margin:0}
-  .lead{max-width:52ch;margin:1rem auto 0;color:var(--text-dim);font-size:1.02rem;line-height:1.55}
+  .lead{max-width:56ch;margin:1.1rem auto 0;color:var(--text);font-size:clamp(1.02rem,.95rem + .3vw,1.15rem);line-height:1.6;text-wrap:pretty}
 
   /* ---- section doors ---- */
   /* even 3-across grid (6 doors -> tidy 3x2) instead of a ragged wrap */
@@ -145,9 +145,11 @@ title: Aryan Kashem
     padding:.7rem 1.15rem;border-radius:12px;border:1px solid var(--border);background:var(--bg-elev);
     overflow:hidden;transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
   .door::before{content:"";position:absolute;inset:0;z-index:-1;opacity:0;transition:opacity .22s ease;
-    background:radial-gradient(120% 130% at 50% 120%,color-mix(in srgb,var(--wash) 70%,transparent),transparent 70%)}
-  .door:hover,.door:focus-visible{transform:translateY(-3px);border-color:color-mix(in srgb,var(--wash) 60%,var(--border));
-    box-shadow:0 12px 30px rgba(60,45,35,.16);outline:none}
+    background:radial-gradient(120% 130% at 50% 120%,color-mix(in srgb,var(--accent) 28%,transparent),transparent 70%)}
+  .door:hover,.door:focus-visible{transform:translateY(-2px);border-color:color-mix(in srgb,var(--accent) 55%,var(--border));
+    box-shadow:var(--shadow-soft)}
+  .door:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+  .door:active{transform:translateY(0) scale(.98)}
   .door:hover::before,.door:focus-visible::before{opacity:1}
   .door span{font-family:var(--font-display);font-weight:400;font-size:1.15rem;color:var(--text)}
   .door small{font-family:var(--font-mono);font-size:.66rem;letter-spacing:.03em;color:var(--text-dim)}

@@ -6,35 +6,145 @@ title: More about me
 permalink: /me/
 ---
 {%- comment -%}
-  The "Me" page — off-the-clock / who I actually am. A watercolor BENTO: every
-  facet of my life is a tile, all visible at once, varied heights (masonry), each
-  blooming its own wash on hover. Tiles: On repeat (Spotify), Watching (Letterboxd),
-  Small joys, what I care about, and any odds & ends links. Everything is data-driven
-  from _data/content.yml → me, and scoped under .me-page so nothing leaks.
-  (see docs/02-tabs, docs/03-user-interface)
+  The "Me" page, off the clock. A two-column grid of tiles; tiles in a row share one
+  height, full-width tiles span both columns. Order: By the numbers, Places I've
+  photographed, Spotify (top artists; top tracks beside recently played), Steam most
+  played, then Letterboxd beside Typing speed, then any odds & ends links. Data comes
+  from build-time plugins and fetch scripts (see docs/02-tabs, docs/05-cicd) and
+  _data/content.yml → me. Styles are scoped under .me-page.
 {%- endcomment -%}
 {%- assign copy = site.data.content.me -%}
-{% include masthead.html title="More about me" %}
+{% include masthead.html title="More about me" wide=true %}
 
-<div class="container me-page" data-reveal>
-  <section class="bento" data-bento>
+<div class="container-wide me-page">
+  <section class="bento">
 
-    {%- comment -%} ---- On repeat (Spotify) — wide bar across the top ---- {%- endcomment -%}
-    {% if copy.spotify.id and copy.spotify.id != "" %}
-    <article class="btile" style="--w: var(--sage)">
+    {%- comment -%} ---- By the numbers: counted at build time by _plugins/site_stats.rb ---- {%- endcomment -%}
+    {% if site.data.stats.size > 0 %}
+    <article class="btile btile--wide">
       <div class="btile__pad">
-        <h3 class="btile__title">{{ copy.spotify.label | default: "On repeat" }}</h3>
-        <div class="spotify-wrap">
-          <iframe
-            title="What I'm listening to on Spotify"
-            src="https://open.spotify.com/embed/{{ copy.spotify.type | default: 'playlist' }}/{{ copy.spotify.id }}?utm_source=generator&theme=0"
-            width="100%" height="352" frameborder="0" loading="lazy"
-            allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-            allowfullscreen></iframe>
+        <h2 class="btile__title">By the numbers</h2>
+        <ul class="stats">
+          {% for s in site.data.stats %}
+          <li>
+            <a class="stat" href="{{ s.url | relative_url }}"{% if s.url contains "://" %} rel="noopener" target="_blank"{% endif %}>
+              <span class="stat__value">{{ s.value }}</span>
+              <span class="stat__label">{{ s.label }}</span>
+            </a>
+          </li>
+          {% endfor %}
+        </ul>
+      </div>
+    </article>
+    {% endif %}
+
+    {%- comment -%} ---- Places I've photographed: data from _plugins/photo_map.rb,
+      coastline from script/build_map_land.py. The list is the real navigation; the
+      map dots are links too, with a label on hover or focus. ---- {%- endcomment -%}
+    {% assign pm = site.data.photo_map %}
+    {% if pm.markers.size > 0 %}
+    <article class="btile btile--wide">
+      <div class="btile__pad">
+        <h2 class="btile__title">Places I've photographed</h2>
+        <div class="pmap">
+          <svg class="pmap__svg" viewBox="0 0 {{ pm.width }} {{ pm.height }}" role="group" aria-label="Map of the places I've photographed">
+            {% include map-land.svg %}
+            {% for m in pm.markers %}
+            <a class="pmap__pin" href="{{ m.url | relative_url }}" aria-label="{{ m.label }}, {{ m.count }} photos">
+              <circle class="pmap__halo" cx="{{ m.x }}" cy="{{ m.y }}" r="{{ m.r | plus: 6 }}" />
+              <circle class="pmap__dot" cx="{{ m.x }}" cy="{{ m.y }}" r="{{ m.r }}" />
+              <text class="pmap__label" x="{{ m.label_x }}" y="{{ m.label_y }}" text-anchor="{{ m.anchor }}">{{ m.label }}</text>
+            </a>
+            {% endfor %}
+          </svg>
+          <div class="pmap__list">
+            {% for c in pm.countries %}
+            <div class="pmap__country">
+              <h3>{{ c.name }} <span>{{ c.count }}</span></h3>
+              <ul>
+                {% for a in c.albums %}<li><a href="{{ a.url | relative_url }}">{{ a.name }}</a></li>{% endfor %}
+              </ul>
+            </div>
+            {% endfor %}
+          </div>
         </div>
-        {% if copy.spotify.profile and copy.spotify.profile != "" %}
-        <p class="btile__more"><a href="{{ copy.spotify.profile }}" rel="me noopener" target="_blank">My full Spotify →</a></p>
-        {% endif %}
+      </div>
+    </article>
+    {% endif %}
+
+    {%- comment -%} ---- Spotify listening: data from script/fetch_spotify.rb. Each tile
+      hides when its section is missing. Range buttons switch panels (small script below);
+      without JS the first range shows. ---- {%- endcomment -%}
+    {% assign sp = site.data.spotify %}
+    {% if sp.top_artists.size > 0 %}
+    <article class="btile btile--wide">
+      <div class="btile__pad">
+        <div class="btile__bar">
+          <h2 class="btile__title">Top artists</h2>
+          {% include spotify-ranges.html group="artists" source=sp.top_artists ranges=sp.ranges %}
+        </div>
+        {% for r in sp.ranges %}{% assign list = sp.top_artists[r.key] %}{% if list %}
+        <ol class="artists" data-range-panel="artists" data-range="{{ r.key }}"{% unless forloop.first %} hidden{% endunless %}>
+          {% for a in list %}
+          <li>
+            <a class="artist" href="{{ a.url }}" rel="noopener" target="_blank">
+              <span class="artist__img">{% if a.image %}<img src="{{ a.image | relative_url }}" alt="" loading="lazy" decoding="async" />{% endif %}</span>
+              <span class="artist__name"><span class="artist__rank">{{ forloop.index }}</span> {{ a.name }}</span>
+            </a>
+          </li>
+          {% endfor %}
+        </ol>
+        {% endif %}{% endfor %}
+        {% if sp.profile_url %}<p class="btile__more"><a href="{{ sp.profile_url }}" rel="me noopener" target="_blank">My Spotify profile →</a></p>{% endif %}
+      </div>
+    </article>
+    {% endif %}
+
+    {% if sp.top_tracks.size > 0 %}
+    <article class="btile">
+      <div class="btile__pad">
+        <div class="btile__bar">
+          <h2 class="btile__title">Top tracks</h2>
+          {% include spotify-ranges.html group="tracks" source=sp.top_tracks ranges=sp.ranges %}
+        </div>
+        {% for r in sp.ranges %}{% assign list = sp.top_tracks[r.key] %}{% if list %}
+        <ol class="tracks" data-range-panel="tracks" data-range="{{ r.key }}"{% unless forloop.first %} hidden{% endunless %}>
+          {% for t in list %}{% include spotify-track.html track=t rank=forloop.index %}{% endfor %}
+        </ol>
+        {% endif %}{% endfor %}
+      </div>
+    </article>
+    {% endif %}
+
+    {% if sp.recent.size > 0 %}
+    <article class="btile">
+      <div class="btile__pad">
+        <h2 class="btile__title">Recently played</h2>
+        <ol class="tracks tracks--recent">
+          {% for t in sp.recent %}{% include spotify-track.html track=t when=t.played_at %}{% endfor %}
+        </ol>
+      </div>
+    </article>
+    {% endif %}
+
+    {%- comment -%} ---- Most played: Steam hours, fetched by script/fetch_steam.rb ---- {%- endcomment -%}
+    {% assign steam = site.data.steam %}
+    {% if steam.top.size > 0 %}
+    <article class="btile btile--wide">
+      <div class="btile__pad">
+        <h2 class="btile__title">Most played</h2>
+        <ul class="games">
+          {% for g in steam.top %}
+          <li>
+            <a class="game" href="{{ g.url }}" rel="noopener" target="_blank">
+              <span class="game__art">{% if g.image %}<img src="{{ g.image | relative_url }}" alt="{{ g.name }}" width="460" height="215" loading="lazy" decoding="async" />{% endif %}</span>
+              <span class="game__name">{{ g.name }}</span>
+              <span class="game__hours">{{ g.hours }} hours</span>
+            </a>
+          </li>
+          {% endfor %}
+        </ul>
+        <p class="btile__more"><a href="{{ steam.profile_url }}" rel="me noopener" target="_blank">{{ steam.games }} games, {{ steam.hours }} hours on Steam →</a></p>
       </div>
     </article>
     {% endif %}
@@ -42,9 +152,9 @@ permalink: /me/
     {%- comment -%} ---- Watching (Letterboxd) ---- {%- endcomment -%}
     {% if copy.letterboxd.username and copy.letterboxd.username != "" %}
     {%- assign lb = "https://letterboxd.com/" | append: copy.letterboxd.username | append: "/" -%}
-    <article class="btile" style="--w: var(--peach)">
+    <article class="btile">
       <div class="btile__pad">
-        <h3 class="btile__title">Recently watched</h3>
+        <h2 class="btile__title">Recently watched</h2>
         {% if copy.letterboxd.embed %}
         {%- comment -%}
           live diary via a third-party embed service (bokonon). The fetch injects
@@ -84,13 +194,42 @@ permalink: /me/
     </article>
     {% endif %}
 
+    {%- comment -%} ---- Typing speed: Monkeytype bests, fetched by script/fetch_monkeytype.rb ---- {%- endcomment -%}
+    {% assign mt = site.data.monkeytype %}
+    {% if mt.bests.size > 0 %}
+    <article class="btile btile--typing">
+      <div class="btile__pad">
+        <div class="btile__head">
+          <h2 class="btile__title">Typing speed</h2>
+          <p class="btile__more"><a href="{{ mt.profile_url }}" rel="me noopener" target="_blank">Personal bests on Monkeytype ({{ mt.tests }} tests) →</a></p>
+        </div>
+        <ul class="stats stats--typing">
+          {% assign durations = "15,30,60,120" | split: "," %}
+          {% for secs in durations %}
+          {% assign b = mt.bests | where: "seconds", secs | first %}
+          {% if b %}
+          <li class="stat">
+            <span class="stat__value">{{ b.wpm }}<small> wpm</small></span>
+            <span class="stat__label">{{ secs }}s test, {{ b.acc }}% accuracy</span>
+          </li>
+          {% else %}
+          <li class="stat stat--empty">
+            <span class="stat__value">0<small> wpm</small></span>
+            <span class="stat__label">{{ secs }}s test, not yet</span>
+          </li>
+          {% endif %}
+          {% endfor %}
+        </ul>
+      </div>
+    </article>
+    {% endif %}
+
     {%- comment -%} ---- Odds & ends — each misc link is its own small tile ---- {%- endcomment -%}
     {% assign links = copy.links | where_exp: "l", "l.title" %}
-    {%- assign link_washes = "sky,gold,teal,tomato,lav" | split: "," -%}
     {% for l in links %}
-    <article class="btile btile--link" style="--w: var(--{{ link_washes[forloop.index0] | default: 'sky' }})">
+    <article class="btile btile--link">
       <a class="btile__pad btile__link" href="{{ l.url }}" rel="noopener" target="_blank">
-        <h3 class="btile__title">{{ l.title }}</h3>
+        <h2 class="btile__title">{{ l.title }}</h2>
         {% if l.note %}<p class="btile__note">{{ l.note }}</p>{% endif %}
         <span class="btile__arrow">→</span>
       </a>
@@ -102,44 +241,28 @@ permalink: /me/
 
 <style>
   /* scoped to .me-page — never leaks to other pages */
-  .me-page{max-width:1240px;padding-bottom:3.5rem}
+  .me-page{padding-bottom:3.5rem}
 
-  /* ---- the bento ----
-     a masonry grid: 4 base columns, tiles span 2 (half) by default, the Spotify
-     bar spans all 4. Each tile's row-span is computed from its content height by
-     the script below, so heights vary but nothing ever leaves a gap or scrolls. */
-  .bento{display:grid;grid-template-columns:repeat(4,1fr);gap:1.15rem;
-    grid-auto-rows:8px;grid-auto-flow:row dense;align-items:start;margin-top:1rem}
+  /* ---- the bento: a plain two-column grid. Tiles in a row stretch to one height. ---- */
+  .bento{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.15rem;
+    align-items:stretch;margin-top:1rem}
 
-  .btile{grid-column:span 2;position:relative;border-radius:24px;overflow:hidden;
+  .btile{position:relative;display:flex;flex-direction:column;border-radius:24px;overflow:hidden;
     background:var(--bg-elev);border:1px solid var(--border);
     box-shadow:0 14px 34px rgba(60,45,35,.10);
     transition:transform .3s cubic-bezier(.2,.75,.2,1),box-shadow .3s ease}
   html[data-theme="dark"] .btile{box-shadow:0 14px 34px rgba(0,0,0,.4)}
-  .btile--wide{grid-column:span 4}
-
-  /* one hover = one gesture: lift + a single wet wash bloom from the corner */
-  .btile::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
-    background:radial-gradient(130% 95% at 0% 0%,color-mix(in srgb,var(--w) 22%,transparent),transparent 60%);
-    opacity:0;transition:opacity .45s ease;z-index:0}
-  .btile:hover{transform:translateY(-5px);
-    box-shadow:0 22px 48px rgba(60,45,35,.16),inset 4px 0 0 color-mix(in srgb,var(--w) 60%,transparent)}
-  html[data-theme="dark"] .btile:hover{
-    box-shadow:0 22px 48px rgba(0,0,0,.5),inset 4px 0 0 color-mix(in srgb,var(--w) 52%,transparent)}
-  .btile:hover::before{opacity:1}
+  .btile--wide{grid-column:1/-1}
+  .btile:hover{transform:translateY(-2px);box-shadow:0 20px 44px rgba(60,45,35,.14)}
+  html[data-theme="dark"] .btile:hover{box-shadow:0 20px 44px rgba(0,0,0,.5)}
   @media (prefers-reduced-motion:reduce){.btile{transition:none}}
 
-  .btile__pad{position:relative;z-index:1;display:block;padding:1.6rem 1.6rem 1.5rem}
+  .btile__pad{position:relative;z-index:1;display:flex;flex-direction:column;flex:1;padding:1.6rem 1.6rem 1.5rem}
   .btile__title{font-family:var(--font-display);font-weight:400;
     font-size:clamp(1.25rem,3vw,1.6rem);letter-spacing:-.01em;color:var(--text);margin:0 0 1rem}
-  .btile__more{margin:1rem 0 0}
+  .btile__more{margin:auto 0 0;padding-top:1rem}
   .btile__more a{font-family:var(--font-mono);font-size:.8rem;color:var(--accent);text-decoration:none}
   .btile__more a:hover{text-decoration:underline}
-
-  /* spotify embed framing */
-  .spotify-wrap{border-radius:14px;overflow:hidden;box-shadow:0 8px 22px rgba(60,45,35,.12)}
-  .spotify-wrap iframe{display:block;border:0}
-  html[data-theme="dark"] .spotify-wrap{box-shadow:0 8px 22px rgba(0,0,0,.35)}
 
   /* live Letterboxd diary embed (third-party HTML injected into our DOM).
      The service ships its own markup + a vertical flex list; we re-lay it out
@@ -155,6 +278,8 @@ permalink: /me/
   .lb-diary .letterboxd-embed-tc-diary-entry{padding:0;width:92px;gap:.45rem}
   .lb-diary .letterboxd-embed-tc-content{flex-direction:column;gap:.45rem}
   .lb-diary .letterboxd-embed-tc-divider{display:none}
+  /* one row of the four latest films, so the tile matches Typing speed beside it */
+  .lb-diary .letterboxd-embed-tc-diary-entry:nth-child(n+5 of .letterboxd-embed-tc-diary-entry){display:none}
   .lb-diary .letterboxd-embed-tc-poster img{width:92px;max-width:92px;height:auto;
     border-radius:8px;box-shadow:0 4px 12px rgba(60,45,35,.14)}
   .lb-diary .letterboxd-embed-tc-title{font-size:.82rem;font-weight:600;line-height:1.25;
@@ -177,6 +302,105 @@ permalink: /me/
   .film__title{font-size:.8rem;color:var(--text);line-height:1.3}
   .film__title em{font-style:normal;color:var(--text-dim);font-size:.74rem}
 
+  /* By the numbers: a row of counts, each linking to where the work lives */
+  .stats{list-style:none;margin:0;padding:0;display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:.75rem}
+  .stat{display:flex;flex-direction:column;gap:.35rem;height:100%;padding:1rem 1.1rem;
+    border:1px solid var(--border);border-radius:14px;text-decoration:none;
+    transition:border-color .2s ease,transform .2s ease}
+  .stat:hover{border-color:var(--accent);transform:translateY(-2px)}
+  .stat:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .stat__value{font-family:var(--font-display);font-size:clamp(1.9rem,1.5rem + 1.4vw,2.6rem);
+    line-height:1;color:var(--accent-text,var(--accent));font-variant-numeric:tabular-nums}
+  .stat__label{font-family:var(--font-mono);font-size:.74rem;line-height:1.35;color:var(--text-dim)}
+  @media (prefers-reduced-motion:reduce){.stat{transition:none}}
+  li.stat:hover{transform:none;border-color:var(--border)}
+  .stat__value small{font-family:var(--font-mono);font-size:.8rem;color:var(--text-dim)}
+
+  /* Typing speed: half width beside Letterboxd, one box per test length in a 2x2 grid */
+  .btile--typing .btile__head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.25rem 1rem;margin-bottom:1rem}
+  .btile--typing .btile__title{margin:0}
+  .btile--typing .btile__more{padding-top:0;margin:0}
+  .stats--typing{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .stat--empty .stat__value{color:var(--text-dim);opacity:.45}
+
+  /* Places I've photographed: the map, then the places grouped by country */
+  .pmap{display:grid;gap:1.5rem}
+  .pmap__svg{display:block;width:100%;height:auto;border-radius:14px;
+    background:var(--bg);border:1px solid var(--border);overflow:hidden}
+  .pmap__land{fill:color-mix(in srgb,var(--text) 9%,var(--bg-elev));stroke:color-mix(in srgb,var(--text) 28%,transparent);stroke-width:.8}
+  .pmap__dot{fill:var(--accent);stroke:var(--bg-elev);stroke-width:1.5}
+  .pmap__halo{fill:var(--accent);opacity:.16;transition:opacity .2s ease}
+  .pmap__label{font-family:var(--font-mono);font-size:17px;fill:var(--text);
+    paint-order:stroke;stroke:var(--bg-elev);stroke-width:5px;stroke-linejoin:round;
+    opacity:0;transition:opacity .2s ease;pointer-events:none}
+  .pmap__pin{outline:none}
+  .pmap__pin:hover .pmap__halo,.pmap__pin:focus-visible .pmap__halo{opacity:.4}
+  .pmap__pin:hover .pmap__label,.pmap__pin:focus-visible .pmap__label{opacity:1}
+  .pmap__pin:focus-visible .pmap__dot{stroke:var(--text);stroke-width:2.5}
+  .pmap__list{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:1rem 1.5rem}
+  .pmap__country h3{margin:0 0 .35rem;font-family:var(--font-mono);font-size:.74rem;font-weight:500;
+    letter-spacing:.04em;text-transform:uppercase;color:var(--text-dim)}
+  .pmap__country h3 span{color:var(--accent-text,var(--accent))}
+  .pmap__country ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.15rem .7rem}
+  .pmap__country a{font-size:.95rem;color:var(--text);text-decoration:none;
+    background:linear-gradient(var(--accent),var(--accent)) 0 100%/0 1px no-repeat;transition:background-size .25s ease}
+  .pmap__country a:hover,.pmap__country a:focus-visible{background-size:100% 1px;color:var(--accent-text,var(--accent))}
+  @media (prefers-reduced-motion:reduce){.pmap__halo,.pmap__label,.pmap__country a{transition:none}}
+
+  /* Most played: one banner card per game, four across */
+  .games{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem}
+  .game{display:flex;flex-direction:column;gap:.4rem;text-decoration:none;color:var(--text)}
+  .game__art{display:block;aspect-ratio:460/215;border-radius:12px;overflow:hidden;
+    background:var(--bg);border:1px solid var(--border)}
+  .game__art img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .35s ease}
+  .game:hover .game__art img{transform:scale(1.03)}
+  .game:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:12px}
+  .game__name{font-size:.98rem;line-height:1.3}
+  .game:hover .game__name{color:var(--accent-text,var(--accent))}
+  .game__hours{font-family:var(--font-mono);font-size:.74rem;color:var(--text-dim)}
+  @media (max-width:760px){.games{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media (prefers-reduced-motion:reduce){.game__art img{transition:none}}
+
+  /* Spotify tiles */
+  .btile__bar{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.5rem 1rem;margin-bottom:1rem}
+  .btile__bar .btile__title{margin:0}
+  .rtabs{display:flex;gap:.25rem;padding:.2rem;border:1px solid var(--border);border-radius:999px}
+  .rtabs button{font:inherit;font-family:var(--font-mono);font-size:.72rem;color:var(--text-dim);
+    background:none;border:0;border-radius:999px;padding:.35rem .7rem;min-height:32px;cursor:pointer}
+  .rtabs button:hover{color:var(--text)}
+  .rtabs button[aria-pressed="true"]{background:var(--accent);color:var(--bg-elev)}
+  .rtabs button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  [data-range-panel][hidden]{display:none}
+
+  .artists{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1.1rem 1rem}
+  .artist{display:flex;flex-direction:column;gap:.5rem;text-decoration:none;color:var(--text)}
+  .artist__img{display:block;aspect-ratio:1;border-radius:14px;overflow:hidden;background:var(--bg);border:1px solid var(--border)}
+  .artist__img img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s ease}
+  .artist:hover .artist__img img{transform:scale(1.03)}
+  .artist:hover .artist__name{color:var(--accent-text,var(--accent))}
+  .artist:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:14px}
+  .artist__name{font-size:.95rem;line-height:1.3}
+  .artist__rank{font-family:var(--font-mono);font-size:.72rem;color:var(--text-dim);margin-right:.2rem}
+
+  .tracks{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.15rem}
+  .track{display:grid;grid-template-columns:1.6rem 44px minmax(0,1fr) auto;align-items:center;gap:.75rem;
+    padding:.35rem .4rem;border-radius:10px;text-decoration:none;color:var(--text)}
+  .track:hover{background:color-mix(in srgb,var(--accent) 8%,transparent)}
+  .track:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+  .track__rank{font-family:var(--font-mono);font-size:.72rem;color:var(--text-dim);text-align:right}
+  .track__art{width:44px;height:44px;border-radius:6px;overflow:hidden;background:var(--bg);border:1px solid var(--border)}
+  .track__art img{width:100%;height:100%;object-fit:cover;display:block}
+  .track__text{display:flex;flex-direction:column;min-width:0}
+  .track__name,.track__artist{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .track__name{font-size:.95rem;line-height:1.3}
+  .track__artist{font-size:.82rem;color:var(--text-dim)}
+  .track__when{font-family:var(--font-mono);font-size:.7rem;color:var(--text-dim)}
+  .tracks--recent .track{grid-template-columns:44px minmax(0,1fr) auto}
+
+  @media (max-width:760px){.artists{grid-template-columns:repeat(3,minmax(0,1fr))}}
+  @media (prefers-reduced-motion:reduce){.artist__img img{transition:none}}
+
   /* odds & ends link tiles */
   .btile__link{text-decoration:none;min-height:100%}
   .btile__link .btile__title{margin:0}
@@ -187,55 +411,22 @@ permalink: /me/
 
   @media (max-width:760px){
     .bento{grid-template-columns:1fr}
-    .btile,.btile--wide{grid-column:1/-1}
     .btile__pad{padding:1.4rem}
     .film-grid{grid-template-columns:repeat(auto-fill,minmax(84px,1fr))}
   }
 </style>
 
 <script>
-  /* Masonry bento: each tile's grid row-span is computed from its content height,
-     so tiles of different heights pack tight with no gaps and no inner scroll.
-     Recomputes on resize and whenever a tile's content changes (Letterboxd injects
-     late, posters load) via a ResizeObserver. Scoped by [data-bento]. */
-  (function () {
-    var bento = document.querySelector('[data-bento]');
-    if (!bento) return;
-    var tiles = Array.prototype.slice.call(bento.querySelectorAll('.btile'));
-    if (!tiles.length) return;
-
-    function rowUnit() {
-      var s = getComputedStyle(bento);
-      return {
-        row: parseFloat(s.gridAutoRows) || 8,
-        gap: parseFloat(s.rowGap) || 18
-      };
-    }
-    function fit(tile) {
-      var pad = tile.querySelector('.btile__pad');
-      if (!pad) return;
-      var u = rowUnit();
-      // +2 for the tile's 1px top/bottom border
-      var h = pad.getBoundingClientRect().height + 2;
-      var span = Math.ceil((h + u.gap) / (u.row + u.gap));
-      tile.style.gridRowEnd = 'span ' + span;
-    }
-    function fitAll() { tiles.forEach(fit); }
-
-    if (window.ResizeObserver) {
-      var ro = new ResizeObserver(function (entries) {
-        entries.forEach(function (e) {
-          var tile = e.target.closest('.btile');
-          if (tile) fit(tile);
-        });
+  /* Spotify range buttons: show the matching panel in the same group. */
+  document.querySelectorAll('.rtabs').forEach(function (bar) {
+    var group = bar.getAttribute('data-group');
+    bar.addEventListener('click', function (e) {
+      var btn = e.target.closest('button[data-range]');
+      if (!btn) return;
+      bar.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
+      document.querySelectorAll('[data-range-panel="' + group + '"]').forEach(function (p) {
+        p.hidden = p.getAttribute('data-range') !== btn.getAttribute('data-range');
       });
-      tiles.forEach(function (t) {
-        var pad = t.querySelector('.btile__pad');
-        if (pad) ro.observe(pad);
-      });
-    }
-    window.addEventListener('resize', fitAll);
-    window.addEventListener('load', fitAll);
-    fitAll();
-  })();
+    });
+  });
 </script>

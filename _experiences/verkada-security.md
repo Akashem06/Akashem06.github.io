@@ -13,10 +13,10 @@ stack:
 - Code Signing
 - Linux Hardening
 highlights:
-- Incoming Summer Device Security intern, working on embedded Linux hardening, secure boot, and code signing.
+- Focus on embedded Linux hardening, secure boot, and code signing.
 date: '2027-08-31'
 featured: false
 incoming: true
 ---
 
-Incoming Security Software intern on the Platform Devices team at Verkada.
+Incoming Summer Security Software intern on the Platform Devices team at Verkada.

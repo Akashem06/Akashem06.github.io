@@ -33,6 +33,11 @@ _data/github.json
 # Build-time Substack posts (fetched fresh each build by script/fetch_substack.rb).
 # Not source — never commit it. Run locally with SUBSTACK_HANDLE=<handle> to preview.
 _data/substack.json
+_data/monkeytype.json
+_data/steam.json
+_data/spotify.json
+assets/images/me/steam/
+assets/images/me/spotify/
 
 # Env / secrets
 .env
@@ -47,3 +52,6 @@ _data/substack.json
 /CLAUDE.md
 /README.md
 /.frontmatter/
+# TasteSkill checker output (local only)
+.taste-skill/
+shots/

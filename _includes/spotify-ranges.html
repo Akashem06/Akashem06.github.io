@@ -1,0 +1,12 @@
+{%- comment -%}
+  Range buttons for a Spotify tile on /me/. Params: group (panel group name), source
+  (hash of range key -> list), ranges (sp.ranges). Only ranges with data get a button;
+  the script at the bottom of me.html switches the panels.
+{%- endcomment -%}
+<div class="rtabs" role="group" aria-label="Time range" data-group="{{ include.group }}">
+  {%- assign first = true -%}
+  {%- for r in include.ranges -%}{%- if include.source[r.key] -%}
+  <button type="button" data-range="{{ r.key }}" aria-pressed="{{ first }}">{{ r.label }}</button>
+  {%- assign first = false -%}
+  {%- endif -%}{%- endfor -%}
+</div>

@@ -1,0 +1,51 @@
+# Coordinates for the "Places I've photographed" map on /me/ (_plugins/photo_map.rb).
+#
+# `map` is the crop of the world the map shows (degrees). Change it only together with
+# re-running `py -3.12 script/build_map_land.py`, which redraws the coastline to match.
+#
+# `places` maps an album name, or a photo `location` string, to [latitude, longitude].
+# The album name is tried first, then the location, so one album can hold several
+# places (Alberta). A new album with no entry here is left off the map and the build
+# prints a warning naming it. Approximate is fine: a dot is a few km wide.
+
+map:
+  west: -128
+  east: 14
+  south: 29
+  north: 60
+  width: 1000
+
+places:
+  # Canada
+  "Canmore, Alberta": [51.09, -115.36]
+  "Kananaskis, Alberta": [50.93, -115.13]
+  "Lake Louise, Alberta": [51.42, -116.18]
+  "Waterton Lakes National Park, Alberta": [49.05, -113.92]
+  Toronto: [43.65, -79.38]
+  # United States
+  San Francisco: [37.77, -122.42]
+  Alcatraz: [37.83, -122.42]
+  Sausalito: [37.86, -122.49]
+  Muir Woods: [37.90, -122.58]
+  Pacifica: [37.61, -122.49]
+  Santa Cruz: [36.97, -122.03]
+  Monterey: [36.60, -121.89]
+  FSGP 2026: [46.42, -94.27]
+  # United Kingdom
+  Isle Of Skye: [57.27, -6.21]
+  Glasgow: [55.86, -4.25]
+  Edinburgh: [55.95, -3.19]
+  London: [51.51, -0.13]
+  # France and Monaco
+  Paris: [48.86, 2.35]
+  South France: [43.70, 7.27]   # assumed Nice / Cote d'Azur
+  Monaco: [43.74, 7.42]
+  # Spain
+  Barcelona: [41.39, 2.17]
+  Mallorca: [39.57, 2.65]
+  Madrid: [40.42, -3.70]
+  Toledo: [39.86, -4.02]
+  Cordoba: [37.88, -4.78]
+  Malaga: [36.72, -4.42]
+  # Morocco
+  Morocco: [31.63, -7.99]       # assumed Marrakech

@@ -1,0 +1,12 @@
+{%- comment -%}
+  One track row for the Spotify tiles on /me/. Params: track (name, artists, url, image),
+  and either rank (top tracks) or when (an ISO time, recently played).
+{%- endcomment -%}
+<li>
+  <a class="track" href="{{ include.track.url }}" rel="noopener" target="_blank">
+    {% if include.rank %}<span class="track__rank">{{ include.rank }}</span>{% endif %}
+    <span class="track__art">{% if include.track.image %}<img src="{{ include.track.image | relative_url }}" alt="" loading="lazy" decoding="async" />{% endif %}</span>
+    <span class="track__text"><span class="track__name">{{ include.track.name }}</span><span class="track__artist">{{ include.track.artists }}</span></span>
+    {% if include.when %}<span class="track__when">{{ include.when | date: "%b %-d" }}</span>{% else %}<span></span>{% endif %}
+  </a>
+</li>

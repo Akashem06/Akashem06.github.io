@@ -45,7 +45,7 @@
   } catch (e) {}
 
   // --- Section nav ----------------------------------------------------------
-  // The wash tabs (see header.html / docs/03) are plain <a> links with
+  // The section tabs (see header.html / docs/03) are plain <a> links with
   // aria-current — no JS needed for behaviour. There's no hamburger anymore. On
   // mobile the tab strip scrolls horizontally, so nudge the active tab into view.
   var tabStrip = document.getElementById("nav-tabs");

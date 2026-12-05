@@ -1,0 +1,33 @@
+{%- comment -%}
+  One project card for /projects/. Params:
+    project (required) the _projects document
+    wide    (optional) true renders the split layout used for featured work
+  A "Short Name: long subtitle" title is split so the display text stays short;
+  with no colon the summary becomes the subtitle. (see docs/03-user-interface)
+{%- endcomment -%}
+{%- assign p = include.project -%}
+{%- assign cover = nil -%}
+{%- if p.image -%}{%- assign cover = p.image | replace: '/cover.jpg', '/thumb/cover.jpg' -%}{%- endif -%}
+{%- if cover == nil and p.gallery -%}{%- assign cover = p.gallery.first.thumb | default: p.gallery.first.image -%}{%- endif -%}
+{%- if cover -%}
+  {%- assign cover_hit = site.static_files | where: "path", cover -%}
+  {%- unless cover_hit.size > 0 -%}{%- assign cover = nil -%}{%- endunless -%}
+{%- endif -%}
+{%- if include.wide and p.image -%}{%- assign cover = p.image -%}{%- endif -%}
+{%- assign t = p.title -%}
+{%- if t contains ': ' -%}
+  {%- assign main_title = t | split: ': ' | first -%}
+  {%- assign sub_title = t | remove_first: main_title | remove_first: ': ' -%}
+{%- else -%}
+  {%- assign main_title = t -%}
+  {%- assign sub_title = p.summary -%}
+{%- endif -%}
+<a class="pcard{% if include.wide %} pcard--wide{% endif %}" href="{{ p.url | relative_url }}">
+  <span class="pcard__cover ph--1" aria-hidden="true">{% if cover %}<img src="{{ cover | relative_url }}" alt="" loading="lazy" decoding="async" />{% endif %}</span>
+  <div class="pcard__body">
+    <p class="pcard__kicker">{% if p.featured %}<span class="pcard__chip">Featured</span>{% endif %}{% if p.date %}<span class="pcard__year">{{ p.date | date: "%Y" }}</span>{% endif %}</p>
+    <h2 class="pcard__title">{{ main_title }}</h2>
+    {% if sub_title %}<p class="pcard__sub">{{ sub_title }}</p>{% endif %}
+    {% if p.stack %}<ul class="pcard__stack">{% for tech in p.stack %}<li>{{ tech }}</li>{% endfor %}</ul>{% endif %}
+  </div>
+</a>

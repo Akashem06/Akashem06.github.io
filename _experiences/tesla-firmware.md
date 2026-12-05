@@ -13,10 +13,10 @@ stack:
 - OTA Updates
 - Microcontroller Bring-up
 highlights:
-- Incoming Winter/Spring Firmware Platforms intern, working on bootloaders, OTA updates, and microcontroller bring-up.
+- Focus on bootloaders, OTA updates, and microcontroller bring-up.
 date: '2027-04-30'
 featured: false
 incoming: true
 ---
 
-Incoming Firmware Platforms intern on the Vehicle Gateway team at Tesla.
+Incoming Winter/Spring Firmware Platforms intern on the Vehicle Gateway team at Tesla.
