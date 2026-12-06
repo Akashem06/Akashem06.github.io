@@ -433,15 +433,26 @@ main {
    cards match the taller one (extra space just sits empty at the card's base). */
 .g2 { grid-template-columns: repeat(2, 1fr); align-items: stretch; }
 @media (max-width: 880px) { .g2 { grid-template-columns: 1fr; } }
-/* Per-row watercolor wash, cycled by index, used when no cover image exists yet. */
-.ph--1 { background: linear-gradient(135deg, var(--gold), var(--peach)); }
-.ph--2 { background: linear-gradient(135deg, var(--sky), var(--teal)); }
-.ph--3 { background: linear-gradient(135deg, var(--sage), var(--gold)); }
-.ph--4 { background: linear-gradient(135deg, var(--tomato), var(--rose)); }
-.ph--5 { background: linear-gradient(135deg, var(--lav), var(--sky)); }
-.ph--6 { background: linear-gradient(135deg, var(--peach), var(--rose)); }
-.ph--7 { background: linear-gradient(135deg, var(--teal), var(--sage)); }
-.ph--8 { background: linear-gradient(135deg, var(--plum), var(--lav)); }
+/* No cover yet: a quiet accent field with the title's first letter set large in
+   Gloock, matching the share cards and favicon instead of a rainbow wash. */
+.pcard__cover--empty {
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(120% 90% at 20% 15%, color-mix(in srgb, var(--accent) 18%, transparent), transparent 60%),
+    color-mix(in srgb, var(--accent) 8%, var(--bg-elev));
+}
+.pcard__mark {
+  font-family: var(--font-display);
+  font-size: clamp(4rem, 3rem + 4vw, 6.5rem);
+  line-height: 1;
+  color: color-mix(in srgb, var(--accent) 55%, transparent);
+  transition: transform 0.4s ease-out;
+}
+.pcard:hover .pcard__mark,
+.pcard:focus-visible .pcard__mark {
+  transform: scale(1.03);
+}
 
 /* ---- Subscribe card (/blog/ Substack hub) ---------------------------------
    The primary action on the Substack-first blog: an accent-framed card wrapping

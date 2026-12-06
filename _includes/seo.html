@@ -11,7 +11,15 @@
 {%- comment -%} Page copy in _data/content.yml (keyed by nav) supplies the meta when front matter doesn't. {%- endcomment -%}
 {%- assign page_copy = site.data.content[page.nav] -%}
 {%- assign seo_desc = page.description | default: page_copy.meta | default: page.summary | default: site.description -%}
-{%- assign seo_image = page.image | default: site.default_image -%}
+{%- comment -%} Share card from script/build_share_images.py (og/<tab>.jpg or og/project-<slug>.jpg) wins when it exists. {%- endcomment -%}
+{%- if page.collection == "projects" -%}
+  {%- assign og_card = "/assets/images/og/project-" | append: page.slug | append: ".jpg" -%}
+{%- else -%}
+  {%- assign og_card = "/assets/images/og/" | append: page.nav | append: ".jpg" -%}
+{%- endif -%}
+{%- assign og_hit = site.static_files | where: "path", og_card -%}
+{%- if og_hit.size > 0 -%}{%- assign seo_image = page.og_image | default: og_card -%}
+{%- else -%}{%- assign seo_image = page.og_image | default: page.image | default: site.default_image -%}{%- endif -%}
 
 <title>{{ full_title }}</title>
 <meta name="description" content="{{ seo_desc | strip_newlines | strip | truncate: 200 }}" />

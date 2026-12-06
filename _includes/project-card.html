@@ -23,7 +23,7 @@
   {%- assign sub_title = p.summary -%}
 {%- endif -%}
 <a class="pcard{% if include.wide %} pcard--wide{% endif %}" href="{{ p.url | relative_url }}">
-  <span class="pcard__cover ph--1" aria-hidden="true">{% if cover %}<img src="{{ cover | relative_url }}" alt="" loading="lazy" decoding="async" />{% endif %}</span>
+  <span class="pcard__cover{% unless cover %} pcard__cover--empty{% endunless %}" aria-hidden="true">{% if cover %}<img src="{{ cover | relative_url }}" alt="" loading="lazy" decoding="async"{% if p.cover_pos %} style="object-position: {{ p.cover_pos }}"{% endif %} />{% else %}<span class="pcard__mark">{{ main_title | slice: 0 }}</span>{% endif %}</span>
   <div class="pcard__body">
     <p class="pcard__kicker">{% if p.featured %}<span class="pcard__chip">Featured</span>{% endif %}{% if p.date %}<span class="pcard__year">{{ p.date | date: "%Y" }}</span>{% endif %}</p>
     <h2 class="pcard__title">{{ main_title }}</h2>

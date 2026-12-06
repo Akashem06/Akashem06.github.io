@@ -33,6 +33,7 @@ challenges: The host controller interface transport on the Raspberry Pi 4 uses a
   for service discovery was the other major debugging session, since any length or
   type field error produces a silent failure on the central side.
 image: /assets/images/projects/bluecore-custom-bluetooth-low-energy-stack-for-raspberry-pi-4/cover.jpg
+cover_pos: left top
 gallery:
 - alt: Architecture
   image: /assets/images/projects/bluecore-custom-bluetooth-low-energy-stack-for-raspberry-pi-4/screenshot-2025-06-16-232951.jpg

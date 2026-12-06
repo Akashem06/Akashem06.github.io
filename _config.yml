@@ -34,7 +34,7 @@ analytics:
   goatcounter: "aryan06ibk"
 
 # Default OG/social preview image used when a page/post doesn't set its own.
-default_image: "/assets/images/og-default.png"
+default_image: "/assets/images/og/home.jpg"
 
 # Feature flags — flip a section on/off site-wide without touching its files.
 # `blog: false` hides the Blog nav tab, the home landing door, and the /blog/
