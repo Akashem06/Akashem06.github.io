@@ -15,8 +15,9 @@ permalink: /projects/
   {%- comment -%} Featured projects lead as wide split cards, the rest follow in a
     2-up grid. Each card is a plain link to the project's own page. {%- endcomment -%}
   {% assign projects = site.projects | sort: "date" | reverse %}
+  {% assign featured = site.projects | where: "featured", true | sort: "featured_order", "last" %}
   <div class="pcards g2">
-    {% for project in projects %}{% if project.featured %}{% include project-card.html project=project wide=true %}{% endif %}{% endfor %}
+    {% for project in featured %}{% include project-card.html project=project wide=true %}{% endfor %}
     {% for project in projects %}{% unless project.featured %}{% include project-card.html project=project %}{% endunless %}{% endfor %}
   </div>
   {% else %}

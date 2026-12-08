@@ -38,6 +38,7 @@ gallery:
   image: /assets/images/projects/solar-car-electrical-and-software-integration/solarcar.jpg
   thumb: /assets/images/projects/solar-car-electrical-and-software-integration/thumb/solarcar.jpg
 featured: true
+featured_order: 1
 date: '2026-06-01'
 ---
 

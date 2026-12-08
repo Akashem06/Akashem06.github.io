@@ -44,6 +44,7 @@ gallery:
   image: /assets/images/projects/gameboy-emulator/light-theme.jpg
   thumb: /assets/images/projects/gameboy-emulator/thumb/light-theme.jpg
 featured: true
+featured_order: 3
 date: '2026-12-01'
 ---
 

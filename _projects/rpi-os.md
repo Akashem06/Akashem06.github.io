@@ -36,6 +36,7 @@ challenges: Context switching in bare metal requires saving and restoring every 
   between the ARM cores and the VideoCore.
 image: /assets/images/projects/arm64-operating-system-assembly-and-c-microkernel-for-raspberry-pi-4/cover.jpg
 featured: true
+featured_order: 2
 date: '2024-09-01'
 ---
 

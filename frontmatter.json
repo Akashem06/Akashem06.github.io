@@ -69,6 +69,7 @@
         { "title": "Showcase video (MP4 path)", "name": "video", "type": "file", "single": true },
         { "title": "Video poster", "name": "video_poster", "type": "image" },
         { "title": "Featured on home", "name": "featured", "type": "boolean", "default": false },
+        { "title": "Featured order (1 first)", "name": "featured_order", "type": "number" },
         { "title": "Date", "name": "date", "type": "datetime", "default": "{{now}}" }
       ]
     },
