@@ -11,6 +11,10 @@ permalink: /experiences/
 {% include masthead.html title="Experience" eyebrow=eyebrow wide=true %}
 
 <div class="container-wide">
+  <div class="btn-row resume__actions">
+    <a class="btn btn--ghost" href="{{ '/resume/' | relative_url }}">{{ copy.resume_cta }}</a>
+  </div>
+
   {% if site.experiences.size > 0 %}
   {%- comment -%} Roles as a single-column timeline: a rail with the dates and logo
     on the left, the role on the right. Roles that carry a `gallery` show a photo

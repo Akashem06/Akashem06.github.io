@@ -65,6 +65,7 @@ title: Aryan Kashem
       <a class="door" href="{{ d.url | relative_url }}" data-type="{{ d.type }}"><span>{{ d.label }}</span><small>{{ d.sub }}</small></a>
       {%- endfor -%}
     </nav>
+    <a class="cv-link" href="{{ '/resume/' | relative_url }}">{{ site.data.content.resume.home_link }}</a>
   </div>
 </section>
 
@@ -153,6 +154,13 @@ title: Aryan Kashem
   .door:hover::before,.door:focus-visible::before{opacity:1}
   .door span{font-family:var(--font-display);font-weight:400;font-size:1.15rem;color:var(--text)}
   .door small{font-family:var(--font-mono);font-size:.66rem;letter-spacing:.03em;color:var(--text-dim)}
+
+  /* quiet resume link under the doors, keeps the 3x2 door grid intact */
+  .cv-link{display:inline-block;margin-top:.9rem;padding:.4rem .95rem;border-radius:999px;
+    border:1px solid var(--border);background:var(--bg-elev);font-family:var(--font-mono);font-size:.7rem;
+    letter-spacing:.14em;text-transform:uppercase;color:var(--accent-text);text-decoration:none;
+    transition:border-color .18s ease,box-shadow .18s ease}
+  .cv-link:hover,.cv-link:focus-visible{border-color:var(--accent);box-shadow:var(--shadow-soft)}
 
   @media (max-width:620px){
     .enter{grid-template-columns:repeat(2,1fr);gap:.45rem;max-width:none}

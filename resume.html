@@ -1,0 +1,71 @@
+---
+layout: default
+nav: resume
+title: Resume
+# Copy lives in _data/content.yml → resume. Pages, links and dates come from
+# _data/resume.json, written by script/sync_resume.py (docs/04-authoring).
+permalink: /resume/
+---
+{%- comment -%}
+  Resume viewer. Each package page is a pre-rendered image laid out as a paper
+  sheet, so it reads the same on every device (no PDF embed). The resume sheet
+  sits large and alone, the portfolio pages follow two-up on wide screens.
+  Clicking a sheet opens the site lightbox (`.thumb` anchors inside #gallery).
+  The PDF's links sit on top as transparent hotspots, and each page's text is
+  kept as visually hidden copy for screen readers and search. (see docs/03-user-interface)
+{%- endcomment -%}
+{%- assign copy = site.data.content.resume -%}
+{%- assign cv = site.data.resume -%}
+{%- capture eyebrow -%}Updated {{ cv.updated | date: "%b %Y" }}{%- endcapture -%}
+{% include masthead.html title="Resume" eyebrow=eyebrow wide=true %}
+
+<div class="container-wide resume">
+  <div class="btn-row resume__actions">
+    <a class="btn btn--icon" href="{{ cv.package | relative_url }}" download>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 3v12"></path><polyline points="7 10 12 15 17 10"></polyline><path d="M5 21h14"></path>
+      </svg>
+      {{ copy.download }}
+    </a>
+    <a class="btn btn--ghost" href="{{ cv.resume | relative_url }}" download>{{ copy.resume_only }}</a>
+    <span class="resume__meta">PDF · {{ cv.pages | size }} pages · {{ cv.package_kb | divided_by: 100 | divided_by: 10.0 }} MB</span>
+  </div>
+
+  <div id="gallery">
+    {%- assign parts = "resume,portfolio" | split: "," -%}
+    {%- for part in parts -%}
+    {%- assign sheets = cv.pages | where: "part", part -%}
+    {%- if sheets.size == 0 -%}{%- continue -%}{%- endif -%}
+    <section class="resume__part resume__part--{{ part }}" id="{{ part }}" aria-labelledby="{{ part }}-title">
+      <h2 class="resume__label" id="{{ part }}-title">{{ copy[part] }}</h2>
+      <div class="sheets">
+        {%- for p in sheets -%}
+        {%- capture base -%}/assets/resume/page-{{ p.n }}{%- endcapture -%}
+        {%- capture alt -%}{{ copy[part] }}, page {{ forloop.index }} of {{ sheets.size }}{%- endcapture -%}
+        <figure class="sheet">
+          <a class="thumb sheet__page"
+            href="{{ base | append: '.webp' | relative_url }}"
+            data-caption="{{ alt }}"
+            aria-label="Enlarge {{ alt }}">
+            <img src="{{ base | append: '-900.webp' | relative_url }}"
+              srcset="{{ base | append: '-900.webp' | relative_url }} 900w, {{ base | append: '.webp' | relative_url }} {{ p.w }}w"
+              sizes="(min-width: 1000px) {% if part == 'resume' %}820px{% else %}540px{% endif %}, 100vw"
+              width="{{ p.w }}" height="{{ p.h }}" alt="{{ alt }}"
+              {% unless part == 'resume' %}loading="lazy" {% endunless %}decoding="async" />
+          </a>
+          {%- for l in p.links %}
+          <a class="sheet__link" href="{{ l.href }}" rel="noopener" target="_blank"
+            style="left:{{ l.x }}%; top:{{ l.y }}%; width:{{ l.w }}%; height:{{ l.h }}%"
+            aria-label="{{ l.href | remove: 'https://' | remove: 'www.' | split: '?' | first }}"></a>
+          {%- endfor %}
+          <figcaption class="visually-hidden">{{ p.text }}</figcaption>
+        </figure>
+        {%- endfor -%}
+      </div>
+    </section>
+    {%- endfor -%}
+  </div>
+</div>
+
+{% include lightbox.html %}
+<script src="{{ '/assets/js/lightbox.js' | relative_url }}" defer></script>

@@ -47,6 +47,19 @@ projects:
 experiences:
   empty: "Experience is on the way."
   meta:  "My work history. Embedded firmware roles, internships, and the systems worked on."
+  resume_cta: "View resume"  # button under the masthead, links to /resume/
+
+# ---------------------------------------------------------------------
+#  RESUME  (/resume/)  ·  pages and dates come from _data/resume.json,
+#  written by script/sync_resume.py. Only the words live here.
+# ---------------------------------------------------------------------
+resume:
+  download: "Download package"
+  resume_only: "Resume only"
+  resume: "Resume"
+  portfolio: "Portfolio"
+  home_link: "Resume"
+  meta: "Resume and engineering portfolio of Aryan Kashem. Embedded firmware, solar car electrical systems, motor control and bare-metal OS work."
 
 photography:
   eyebrow: "Photography"

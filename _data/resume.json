@@ -1,0 +1,281 @@
+{
+  "term": "3B_School",
+  "updated": "2026-12-18",
+  "package": "/assets/resume/AryanKashem_Package.pdf",
+  "package_kb": 1004,
+  "resume": "/assets/resume/AryanKashem_Resume.pdf",
+  "resume_pages": 1,
+  "pages": [
+    {
+      "n": 1,
+      "part": "resume",
+      "w": 1700,
+      "h": 2200,
+      "links": [
+        {
+          "href": "https://docs.google.com/document/d/1zv3iAfOIkM_eJtilrX-AqSfz4FBgfq5zOdTWKx6qwQM/edit?usp=sharing",
+          "x": 80.41,
+          "y": 4.55,
+          "w": 6.88,
+          "h": 3.4
+        },
+        {
+          "href": "https://akashem06.github.io/",
+          "x": 87.82,
+          "y": 4.55,
+          "w": 6.67,
+          "h": 3.4
+        },
+        {
+          "href": "https://www.verkada.com/",
+          "x": 43.49,
+          "y": 18.65,
+          "w": 7.33,
+          "h": 1.87
+        },
+        {
+          "href": "https://www.tesla.com/",
+          "x": 44.71,
+          "y": 23.57,
+          "w": 5.0,
+          "h": 1.87
+        },
+        {
+          "href": "https://fab2.com/",
+          "x": 47.88,
+          "y": 28.5,
+          "w": 4.8,
+          "h": 1.87
+        },
+        {
+          "href": "https://www.onsemi.com/",
+          "x": 39.16,
+          "y": 41.91,
+          "w": 6.9,
+          "h": 1.87
+        },
+        {
+          "href": "https://www.onsemi.com/",
+          "x": 45.81,
+          "y": 50.22,
+          "w": 6.9,
+          "h": 1.87
+        },
+        {
+          "href": "https://www.uwmidsun.com/",
+          "x": 35.63,
+          "y": 58.97,
+          "w": 11.42,
+          "h": 1.87
+        },
+        {
+          "href": "https://github.com/Akashem06/RPI4_OS",
+          "x": 54.17,
+          "y": 72.82,
+          "w": 6.69,
+          "h": 1.87
+        }
+      ],
+      "text": "Aryan Kashem akashem@uwaterloo.ca | Portfolio | Website Education University of Waterloo – BASc, Computer Engineering - GPA: 3.9 Sept 2023 - Apr 2028 Carlos III University of Madrid – Academic Exchange Sept 2026 - Dec 2026 Work Experience Security Software Intern (Platform Devices), Verkada May 2027 – Aug 2027 ● Incoming Summer Device Security intern, working on embedded Linux hardening, secure boot, and code signing Firmware Platforms Intern (Vehicle Gateway), Tesla Jan 2027 – Apr 2027 ● Incoming Winter/Spring Firmware Platforms intern, working on bootloaders, OTA updates, and microcontroller bring -up Embedded Software Intern (Semiconductor Fab), Fab2 Jan 2026 – May 2026 ● Delivered 8 ozone generators with MPPT calibration (P&O), AC output sensing, chamber priming, and health tracking ● Coded self-resonant Class-E plasma generator with RF frequency tracking, DCDC control, and 300W power regulation ● Pioneered 8-harmonic DFT-based autofocus loop with LMS feedforward at 70 kHz, and R-axis gearing control in Rust ● Brought up 16-channel heaterboard, featuring PID control, pulse sequencing, and resistive load calibration for 10 tools ● 10-Pirani calibration in Rust with ActixWeb + PostgreSQL backend, driving turbopump, butterfly valve and MFC dosing ● Authored capacitive distance gauge firmware, with 5kHz sub-micron data capture, and 2-channel drift compensation Wireless Software Intern (Hearing Aid), Onsemi May 2025 – Aug 2025 ● Delivered LE Audio wireless hearing aid, including multi-connection for 8+ devices, security, and Auracast streaming ● Reduced Bluetooth Classic packet loss to 2% at 9m by developing an A2DP/HFP stack with SBC/CVSD codecs ● Achieved 98% ear-to-ear link uptime at 35cm by designing NFMI manager for audio streaming and RF testing Silicon Firmware Intern (Ethernet Transceiver), Onsemi Sept 2024 – Dec 2024 ● Authored firmware drivers for 7 ARM & RISC-V IPs, creating reusable APIs that streamlined bringup for 4+ projects ● Identified 6 critical pre-tapeout bugs by achieving 98% FPGA test coverage on Xilinx A7, enhancing silicon reliability Open Source/Design Teams Vehicle Firmware Lead (Solar Car), Midnight Sun Sept 2023 – August 2026 ● Drove end-to-end design of Battery protection system, power-distribution, driver controls, and telemetry systems ● Crafted C++ software-in-the-loop framework with TCP/IP server-client architecture, enabling off-car system testing ● Integrated FreeRTOS architecture with multirate scheduling and less than 5% loop jitter for safety-critical systems ● Achieved 78% SOC estimation accuracy using a state space model and custom EKF implemented in MATLAB ● Developed BMS firmware for 288 Li-ion cells via iso-SPI/I2C with cell balancing, holding pack imbalance at 50mV Projects ARM64 Operating System: Assembly and C Microkernel (GitHub) OS Development/Bluetooth LE ● Built ARM64 microkernel with 64-task scheduler, memory manager, and UART/GPIO/file I/O systems in Assembly/C ● Developed SIG-compliant BLE host stack (HCI, GAP, GATT), executing pairing in 8s at -41 dBm RSSI under RF stress ● Increased rendering speed by 450% by defining a GPU driver with DMA-enabled mailbox and framebuffer interface Technical Skills Programming: C (MISRA-C), C++, Rust, Python, ARM/RISC-V Assembly, Git Embedded: I2C, SPI, UART, CAN, PWM, ADC/DAC, FreeRTOS, Bootloaders, GDB Wireless: Bluetooth LE/Classic (HFP, A2DP, BAP), Near Field Magnetic Induction (NFMI), TCP/IP, UDP Hardware: PCB Design (Altium, KiCad), Oscilloscope, Logic Analyzer, Soldering"
+    },
+    {
+      "n": 2,
+      "part": "portfolio",
+      "w": 1700,
+      "h": 2200,
+      "links": [
+        {
+          "href": "https://github.com/Akashem06",
+          "x": 76.34,
+          "y": 4.55,
+          "w": 18.14,
+          "h": 3.4
+        },
+        {
+          "href": "https://github.com/uw-midsun/fwxvi",
+          "x": 18.33,
+          "y": 43.05,
+          "w": 4.63,
+          "h": 1.7
+        },
+        {
+          "href": "https://www.uwmidsun.com/",
+          "x": 28.91,
+          "y": 43.05,
+          "w": 4.63,
+          "h": 1.7
+        },
+        {
+          "href": "https://github.com/uw-midsun/fwxv",
+          "x": 18.33,
+          "y": 92.28,
+          "w": 4.63,
+          "h": 1.7
+        },
+        {
+          "href": "https://www.uwmidsun.com/",
+          "x": 28.91,
+          "y": 92.28,
+          "w": 4.63,
+          "h": 1.7
+        }
+      ],
+      "text": "Portfolio akashem@uwaterloo.ca | github.com/Akashem06 MS16 Solar Car Electrical and Software Integration (2025-2026) Car at Competition Firmware Team Passing BPS ● Completed over 1,500 miles in a cross-America endurance race, placing 4th amongst 40 teams ● Architected hardware and software for battery management, driver displays, telemetry, and power management ● Managed integration between mechanical, electrical, and software teams, ensuring race-day reliability on track ● Drove firmware development across 20-person team, delivering reliable vehicle control and telemetry systems ● Code available here Website here MS15 Solar Car Electrical and Software Integration (2024-2025) Car at Competition Team Photo Debugging Power Sequencer On table Vehicle Mockup ● Leaded firmware design for 5-node distributed system managing BMS, power distribution, and telemetry systems ● Secured top 10 finishes at 2 annual competitions as the 1st Canadian SOV team to pass scrutineering, delivering 0 electrical failures over 54 laps on a 3.15 mile track ● Designed and validated embedded systems spanning BMS, power sequencing, telemetry, and vehicle control, supporting reliable race-day operation ● Code available here Website here"
+    },
+    {
+      "n": 3,
+      "part": "portfolio",
+      "w": 1700,
+      "h": 2200,
+      "links": [
+        {
+          "href": "https://github.com/Akashem06",
+          "x": 76.34,
+          "y": 4.55,
+          "w": 18.14,
+          "h": 3.4
+        },
+        {
+          "href": "https://github.com/uw-midsun/fwxv",
+          "x": 18.33,
+          "y": 53.07,
+          "w": 4.63,
+          "h": 1.7
+        },
+        {
+          "href": "https://github.com/uw-midsun/fwxv",
+          "x": 18.33,
+          "y": 92.59,
+          "w": 4.63,
+          "h": 1.7
+        }
+      ],
+      "text": "Portfolio akashem@uwaterloo.ca | github.com/Akashem06 Battery Management System: 288 Cells (8P36S) 150V and 52A system BMS Firmware Architecture + SOC Estimation Debugging + Automated Discharge ● Developed LTC6811-based BMS firmware using Isolated SPI for circuit protection, featuring passive balancing to discharge at ~0.5% SOC per hour, 16+ thermistor monitoring and over-charge protection ● Designed a state-of-charge EKF estimator by using a 1RC battery state-space model, fusing Coulomb counting and voltage-mapping, utilizing Matlab and Simulink’s embedded coder for autogeneration ● Built high-voltage test rig for balancing, SOC mapping, over/under-voltage and thermal fault injection over 20+ cycles ● Implemented fault detection (voltage, temperature, disconnect) with CAN-based telemetry for remote diagnostics ● Code available here Power Distribution Unit: 18 channels 12V and 5V outputs Debugging Power Distribution Board PDU Firmware Architecture ● Designed power distribution firmware with multiplexed low-voltage rails and overcurrent protection for 18 channels ● Engineered power sequencing state machine with pre-charge management for 150V motor system and solar arrays ● Brought up sensing for power-path selection, and input/output voltages and currents, enabling AUX/DCDC diagnostics ● Implemented PCA9555 GPIO expanders over I²C to handle load enable, over-current protections, and rail multiplexing ● Code available here"
+    },
+    {
+      "n": 4,
+      "part": "portfolio",
+      "w": 1700,
+      "h": 2200,
+      "links": [
+        {
+          "href": "https://github.com/Akashem06",
+          "x": 76.34,
+          "y": 4.55,
+          "w": 18.14,
+          "h": 3.4
+        },
+        {
+          "href": "https://github.com/Akashem06/Jupiter_MotorControl",
+          "x": 18.33,
+          "y": 55.98,
+          "w": 4.63,
+          "h": 1.7
+        },
+        {
+          "href": "https://akashem06.github.io/Jupiter_MotorControl/",
+          "x": 36.14,
+          "y": 55.98,
+          "w": 4.63,
+          "h": 1.7
+        },
+        {
+          "href": "https://github.com/uw-midsun/fwxvi",
+          "x": 18.33,
+          "y": 92.21,
+          "w": 4.63,
+          "h": 1.7
+        },
+        {
+          "href": "https://uw-midsun.github.io/fwxvi/",
+          "x": 36.14,
+          "y": 92.21,
+          "w": 4.63,
+          "h": 1.7
+        }
+      ],
+      "text": "Portfolio akashem@uwaterloo.ca | github.com/Akashem06 24V Motor Controller: 6-block commutation and FOC FOC SVM and 6-block Visualization PCB Schematic ● Developed BLDC motor driver for embedded devices, supporting BEMF zero-crossing and Hall sensor control loops ● Engineered discrete-time Field-Oriented-Control (FOC) using Clarke/Park transforms, Space Vector Modulation, and PID loops, achieving low torque ripple and high control efficiency ● Supported field-weakening by modulating D-axis current to reduce BEMF, increasing RPM without hardware changes ● Developed 4-layer PCB for a 24V 10A BLDC motor controller, featuring an optimized 3-phase inverter layout, high- voltage isolation, and CAN interfaces for external speed control ● Code available here Doxygen Website here Vehicle Telemetry and Data Collection Infrastructure System Diagram IMU RF Board Debugging Session ● Designed end-to-end vehicle data acquisition system, featuring suspension, motor, and battery data visualization ● Implemented SPI-based SD-card logger using FATFs for logging vehicle diagnostics, sustaining 1MB/s write speeds ● Developed 6-axis IMU driver and integrated it into telemetry system at 100Hz sampling for suspension modelling ● Automated CAN infrastructure and analysis tools using Jinja2 and YAML files, featuring DBC files, firmware implementation, runtime analysis tools, and CAN simulation for 7+ MCU network ● Stress-tested telemetry system across 50 km+ of on-track driving, verifying robustness under dynamic loads and noise ● Code available here Doxygen Website here"
+    },
+    {
+      "n": 5,
+      "part": "portfolio",
+      "w": 1700,
+      "h": 2200,
+      "links": [
+        {
+          "href": "https://github.com/Akashem06",
+          "x": 76.34,
+          "y": 4.55,
+          "w": 18.14,
+          "h": 3.4
+        },
+        {
+          "href": "https://github.com/Akashem06/RPI4_OS",
+          "x": 18.33,
+          "y": 53.49,
+          "w": 4.63,
+          "h": 1.7
+        },
+        {
+          "href": "https://akashem06.github.io/RPI4_OS/",
+          "x": 36.58,
+          "y": 53.49,
+          "w": 4.18,
+          "h": 1.7
+        },
+        {
+          "href": "https://github.com/Akashem06/RPI_Bluetooth",
+          "x": 18.33,
+          "y": 90.0,
+          "w": 4.63,
+          "h": 1.7
+        }
+      ],
+      "text": "Portfolio akashem@uwaterloo.ca | github.com/Akashem06 ARM64 Operating System: Assembly and C Microkernel for RPI4 OS High-level Overview Sample Breakout Application ● Designed ARM64 operating system for embedded systems, featuring 5+ sample applications and 2.5s boot time ● Implemented pre-emptive scheduler supporting 64 concurrent tasks with priority-based Round-Robin algorithm ● Developed Linux-inspired system calls, process control blocks, boot-up script, ARM stubs, kernel priority management, memory management libraries, and a logging/printf library ● Brought up support for various peripherals, including I2C, SPI, PCM, I2S, (mini)UART, GPIO, and Timers, with NVIC/ISR handling and kernel entry/exit routines ● Facilitated GPU communication through mailboxes and executed graphics algorithms with 32/16/8-bit frame buffers ● Wrote ARM assembly for interrupt handling, context switching, pre-main script, spinlocks, and safe peripheral access ● Created sample breakout application with DMA to boost video upload speed by 450% and integrated physics models ● Code available here Doxygen Website here BlueCore: Custom Bluetooth Low Energy Stack for RPI4 Bluetooth Connection and Name Streaming High level Bluetooth Stack Description ● Designed a Bluetooth LE host stack from the ground up, including HCI, GAP, and GATT layers for use in my RPI4 OS ● Implemented a custom, bare-metal HCI transport layer with Broadcom-specific interface and event handling, enabling seamless integration with the controller Bluetooth stack ● Developed a complete GAP layer, supporting targeted advertising campaigns, scanning, and connection management ● Engineered GATT server/client architecture with attribute protocol and service discovery ● Created a comprehensive test suite validating protocol across all BLE layers, achieving connectivity in <7.3 seconds ● Code available here"
+    },
+    {
+      "n": 6,
+      "part": "portfolio",
+      "w": 1700,
+      "h": 2200,
+      "links": [
+        {
+          "href": "https://github.com/Akashem06",
+          "x": 76.34,
+          "y": 4.55,
+          "w": 18.14,
+          "h": 3.4
+        },
+        {
+          "href": "https://github.com/uw-midsun/fwxvi/tree/main/projects/fota",
+          "x": 18.33,
+          "y": 46.19,
+          "w": 4.63,
+          "h": 1.7
+        },
+        {
+          "href": "https://uw-midsun.github.io/fwxvi/",
+          "x": 36.0,
+          "y": 46.19,
+          "w": 4.63,
+          "h": 1.7
+        },
+        {
+          "href": "https://github.com/Akashem06/Embedded_Simulation_Framework",
+          "x": 18.33,
+          "y": 90.82,
+          "w": 4.63,
+          "h": 1.7
+        },
+        {
+          "href": "https://akashem06.github.io/Embedded_Simulation_Framework/",
+          "x": 36.58,
+          "y": 90.82,
+          "w": 4.18,
+          "h": 1.7
+        }
+      ],
+      "text": "Portfolio akashem@uwaterloo.ca | github.com/Akashem06 Vehicle Update System: Flash-over-CAN and FOTA Bootloader Datagram Protocol Bootloader State Machine ● Developed bootloader API featuring a custom packet protocol with daisy-chaining support for system-wide updates ● Brought-up python CLI to automate 90% of datagram streaming for application flashing, jumping and config editing ● Integrated watchdog to prevent MCU hanging, CRC32 to ensure flash integrity, MPU to protect bootloader memory, and data sequencing to prevent packet-loss, achieving 45KB application flash in less than 2.9 seconds ● Reduced bootloader size by 70% with a bare metal HAL for CAN and flash-memory manipulation, using ARM assembly to control MSP and NVIC location during application jumps ● Code available here Doxygen Website here Software-in-the-Loop: C++ Simulation with TCP/IP Server-Client System Software Simulation Top-Level User Interface + JSON Output ● Designed highly modular and platform-agonistic C++ simulation framework with a TCP/IP server-client architecture ● Integrated a structured JSON-based data storage system to capture simulation data, including GPIO states, I2C/SPI transactions, CAN messages, ADC readings, and project-specific metrics (e.g., motor current, voltage, RPM) ● Supported 4+ peripheral interfaces including GPIO, I2C, SPI, CAN, and project-specific components such as LTC6811 ICs, Current-sensing ICs and motor controllers using mock Linux-based libraries ● Code available here Doxygen Website here"
+    }
+  ]
+}
