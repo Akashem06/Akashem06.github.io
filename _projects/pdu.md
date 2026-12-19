@@ -3,7 +3,7 @@ title: 'Power Distribution Unit: 18 Channels, 12V and 5V'
 summary: Firmware for an 18-channel low-voltage power distribution board, with pre-charge
   management, overcurrent protection, and GPIO expanders over I2C.
 team: Midnight Sun Solar Car
-repo: https://github.com/Akashem06/midnight-sun
+repo: https://github.com/uw-midsun/fwxv
 stack:
 - C
 - STM32

@@ -3,7 +3,7 @@ title: 'BlueCore: Custom Bluetooth Low Energy Stack for Raspberry Pi 4'
 summary: A from-scratch Bluetooth LE host stack built for my Raspberry Pi 4 OS, covering
   the host controller interface, generic access profile, and generic attribute profile
   layers.
-repo: https://github.com/Akashem06/BlueCore
+repo: https://github.com/Akashem06/RPI_Bluetooth
 stack:
 - ARM64 Assembly
 - C

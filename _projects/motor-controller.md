@@ -3,7 +3,7 @@ title: '24V Motor Controller: Field-Oriented Control and 6-Block Commutation'
 summary: A custom BLDC motor control library and 4-layer PCB for a 24V 10A motor controller,
   supporting both sensored Hall and sensorless back-EMF control with discrete-time
   field-oriented control.
-repo: https://github.com/Akashem06/Jupiter
+repo: https://github.com/Akashem06/Jupiter_MotorControl
 stack:
 - C
 - STM32

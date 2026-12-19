@@ -4,7 +4,7 @@ summary: End-to-end data acquisition for a solar race vehicle, covering a CAN-to
   logger, a 6-axis inertial measurement unit driver, radio frequency transmission,
   and automated CAN tooling across a 7-node network.
 team: Midnight Sun Solar Car
-repo: https://github.com/Akashem06/midnight-sun
+repo: https://github.com/uw-midsun/fwxvi
 stack:
 - C
 - Python

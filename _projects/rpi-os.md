@@ -3,7 +3,7 @@ title: 'ARM64 Operating System: Assembly and C Microkernel for Raspberry Pi 4'
 summary: A bare-metal ARM64 operating system for the Raspberry Pi 4 with a preemptive
   scheduler, memory manager, peripheral drivers, GPU communication, and a Breakout
   game demo.
-repo: https://github.com/Akashem06/RaspberryPi-OS
+repo: https://github.com/Akashem06/RPI4_OS
 stack:
 - ARM64 Assembly
 - C

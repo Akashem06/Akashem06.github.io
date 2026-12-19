@@ -3,7 +3,7 @@ title: Solar Car Electrical and Software Integration
 summary: End-to-end firmware for a 5-node distributed system managing battery protection,
   power distribution, and telemetry on a competition solar electric vehicle.
 team: Midnight Sun Solar Car
-repo: https://github.com/Akashem06/midnight-sun
+repo: https://github.com/uw-midsun/fwxvi
 stack:
 - C
 - FreeRTOS
@@ -16,7 +16,9 @@ stack:
 features:
 - Designed firmware for a 5-node distributed system covering battery management, power
   distribution, and telemetry.
-- Secured top 10 finishes at 2 annual competitions as the first Canadian single-occupant
+- Completed over 1,500 miles in a cross-America endurance race with MS16, placing 4th
+  of 40 teams.
+- Secured top 10 finishes at 2 annual competitions with MS15 as the first Canadian single-occupant
   vehicle team to pass scrutineering, with 0 electrical failures over 54 laps on a
   3.15 mile track.
 - Built a hardware-in-the-loop vehicle mockup, cutting prototype validation time by
@@ -48,4 +50,4 @@ The system is a 5-node CAN network of STM32 microcontrollers running FreeRTOS, c
 
 The most technically involved subsystem was the battery management system, which monitors 288 lithium-ion cells in an 8P36S 150V pack. That involved isolated SPI communication to LTC6811 front-end ICs, passive cell balancing, thermistor monitoring, and an extended Kalman filter for state-of-charge estimation fused with Coulomb counting and voltage mapping.
 
-At competition, the car completed 54 laps of a 3.15 mile track with 0 electrical failures, placing in the top 10 and becoming the first Canadian single-occupant vehicle team to pass scrutineering.
+At competition, MS15 completed 54 laps of a 3.15 mile track with 0 electrical failures, placing in the top 10 and becoming the first Canadian single-occupant vehicle team to pass scrutineering. MS16 followed by completing over 1,500 miles in a cross-America endurance race, placing 4th of 40 teams.

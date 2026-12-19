@@ -4,7 +4,7 @@ summary: A network-wide firmware update system for the solar car, with a custom 
   protocol, Python command-line tooling, and a bare-metal bootloader in ARM assembly
   and C.
 team: Midnight Sun Solar Car
-repo: https://github.com/Akashem06/midnight-sun
+repo: https://github.com/uw-midsun/fwxvi/tree/main/projects/fota
 stack:
 - C
 - ARM Assembly

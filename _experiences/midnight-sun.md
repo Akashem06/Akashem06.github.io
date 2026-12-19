@@ -22,15 +22,17 @@ stack:
 highlights:
 - Led end-to-end firmware design for the battery management system, power distribution,
   driver controls, and telemetry across 2 solar electric vehicles.
-- Built a C++ software-in-the-loop testing framework with a TCP/IP server-client architecture
-- enabling full system testing without physical hardware.
+- Built a C++ software-in-the-loop testing framework with a TCP/IP server-client architecture,
+  enabling full system testing without physical hardware.
 - Integrated a FreeRTOS architecture with multirate task scheduling and less than
   5% loop jitter across safety-critical subsystems.
 - Achieved 78% state-of-charge estimation accuracy using a state space battery model
   and a custom extended Kalman filter implemented in MATLAB.
 - Developed battery management system firmware for 288 lithium-ion cells over isolated
   SPI and I2C, with passive cell balancing holding pack imbalance under 50 mV.
-- Secured top 10 finishes at 2 annual competitions, as the first Canadian single-occupant
+- Completed over 1,500 miles in a cross-America endurance race with MS16, placing 4th of
+  40 teams.
+- Secured top 10 finishes at 2 annual competitions with MS15, as the first Canadian single-occupant
   vehicle team to pass scrutineering, with 0 electrical failures over 54 laps on a
   3.15 mile track.
 - Led a 20-member software team through design and delivery of embedded systems for

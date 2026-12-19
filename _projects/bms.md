@@ -4,7 +4,7 @@ summary: High-voltage battery protection firmware for a 288-cell lithium-ion pac
   featuring isolated SPI communication, passive cell balancing, and an extended Kalman
   filter for state-of-charge estimation.
 team: Midnight Sun Solar Car
-repo: https://github.com/Akashem06/midnight-sun
+repo: https://github.com/uw-midsun/fwxv
 stack:
 - C
 - STM32
