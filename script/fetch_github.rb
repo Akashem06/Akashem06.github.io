@@ -20,7 +20,7 @@ require "uri"
 require "time"
 
 LOGIN = ENV.fetch("GH_LOGIN", "Akashem06")
-TOKEN = ENV["GH_PAT"] || ENV["GITHUB_TOKEN"] || ENV["GH_TOKEN"]
+TOKEN = %w[GH_PAT GITHUB_TOKEN GH_TOKEN].map { |k| ENV[k].to_s }.find { |v| !v.empty? }
 OUT   = File.expand_path("../_data/github.json", __dir__)
 
 def warn_skip(msg)
