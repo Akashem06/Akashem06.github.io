@@ -10,8 +10,8 @@
 
 map:
   west: -128
-  east: 14
-  south: 29
+  east: 19
+  south: 26
   north: 60
   width: 1000
 
@@ -47,5 +47,8 @@ places:
   Toledo: [39.86, -4.02]
   Cordoba: [37.88, -4.78]
   Malaga: [36.72, -4.42]
+  Canary Islands: [28.29, -16.63]   # assumed Tenerife
+  # Czechia
+  Prague: [50.08, 14.42]
   # Morocco
   Morocco: [31.63, -7.99]       # assumed Marrakech

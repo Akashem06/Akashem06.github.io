@@ -14,7 +14,8 @@ module Jekyll
       "Alberta" => "Canada", "ON" => "Canada",
       "California" => "United States", "USA" => "United States", "MN" => "United States",
       "Paris" => "France", "SouthFrance" => "France",
-      "England" => "United Kingdom", "Scotland" => "United Kingdom"
+      "England" => "United Kingdom", "Scotland" => "United Kingdom",
+      "CanaryIslands" => "Spain", "Prague" => "Czechia"
     }.freeze
 
     def self.country(location)
